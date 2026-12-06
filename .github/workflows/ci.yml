@@ -27,10 +27,12 @@ jobs:
 
       - name: Sintaxis de JavaScript
         run: |
-          node --check js/main.js
-          node --check js/data.js
-          node --check js/theme-init.js
-          node --check scripts/validate.js
+          for file in js/*.js scripts/*.js; do
+            node --check "$file"
+          done
 
       - name: Validación estática (seguridad + recursos)
         run: node scripts/validate.js
+
+      - name: Validación de traducciones ES/EN
+        run: node scripts/check-i18n.js
