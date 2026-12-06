@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="is-loading no-js">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -29,7 +29,7 @@
          ================================================================== -->
     <link rel="canonical" href="https://TU-USUARIO.github.io/portafolio/">
     <title>Dairon Orejuela — Portafolio de desarrollo web y software</title>
-    <meta name="description" content="Portafolio de Dairon Orejuela, estudiante de Ingeniería de Telecomunicaciones e Informática orientado al desarrollo web, UX/UI y software.">
+    <meta name="description" content="Portafolio de Dairon Orejuela, desarrollador de software y estudiante de octavo semestre de Ingeniería en Telecomunicaciones e Informática: web, bases de datos, redes e IA aplicada al desarrollo.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Dairon Orejuela">
     <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
@@ -40,7 +40,7 @@
     <meta property="og:locale" content="es_CO">
     <meta property="og:site_name" content="Dairon Orejuela">
     <meta property="og:title" content="Dairon Orejuela — Portafolio de desarrollo web y software">
-    <meta property="og:description" content="Estudiante de Ingeniería de Telecomunicaciones e Informática orientado al desarrollo web, UX/UI y software. Proyectos, capacidades y contacto.">
+    <meta property="og:description" content="Desarrollador de software y estudiante de octavo semestre de Ingeniería en Telecomunicaciones e Informática: web, bases de datos, redes e IA aplicada al desarrollo. Proyectos, capacidades y contacto.">
     <meta property="og:url" content="https://TU-USUARIO.github.io/portafolio/">
     <meta property="og:image" content="https://TU-USUARIO.github.io/portafolio/assets/og-cover.png">
     <meta property="og:image:width" content="1200">
@@ -51,7 +51,7 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Dairon Orejuela — Portafolio de desarrollo web y software">
-    <meta name="twitter:description" content="Estudiante de Ingeniería de Telecomunicaciones e Informática orientado al desarrollo web, UX/UI y software.">
+    <meta name="twitter:description" content="Desarrollador de software y estudiante de octavo semestre de Ingeniería en Telecomunicaciones e Informática: web, bases de datos, redes e IA aplicada al desarrollo.">
     <meta name="twitter:image" content="https://TU-USUARIO.github.io/portafolio/assets/og-cover.png">
     <meta name="twitter:image:alt" content="Dairon Orejuela — Portafolio de desarrollo web y software">
 
@@ -75,16 +75,11 @@
     <link rel="stylesheet" href="css/effects.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/motion.css">
-    <link rel="stylesheet" href="css/loader.css">
 
     <!-- Tema antes del primer pintado: evita el destello del tema equivocado.
          En archivo externo (y no en línea) para que la CSP pueda exigir
          script-src 'self' sin 'unsafe-inline'. -->
     <script src="js/theme-init.js"></script>
-
-    <!-- i18n: debe cargarse ANTES de data.js y main.js para que los meta tags
-         y el render inicial usen el idioma correcto. -->
-    <script src="js/i18n.js"></script>
 
     <!-- Datos estructurados: solo información verificada en este repositorio -->
     <script type="application/ld+json">
@@ -92,9 +87,9 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Dairon Orejuela",
-        "jobTitle": "Estudiante de Ingeniería de Telecomunicaciones e Informática",
+        "jobTitle": "Desarrollador de software",
         "email": "stiven3222177@gmail.com",
-        "description": "Estudiante de Ingeniería de Telecomunicaciones e Informática orientado al desarrollo de software, aplicaciones web y UX/UI.",
+        "description": "Desarrollador de software y estudiante de octavo semestre de Ingeniería en Telecomunicaciones e Informática: web, bases de datos, redes e IA aplicada al desarrollo.",
         "address": {
             "@type": "PostalAddress",
             "addressCountry": "CO"
@@ -121,30 +116,6 @@
 </head>
 
 <body>
-    <!-- ========================= PANTALLA DE CARGA ======================= -->
-    <!-- Se muestra al entrar y al abrir un proyecto. La controla js/loader.js.
-         La forma del monograma «D» se lee como un ave: flota, el punto late
-         y un arco azul gira alrededor. -->
-    <div class="page-loader is-active" id="page-loader" role="status" aria-live="polite">
-        <div class="page-loader-stage">
-            <div class="page-loader-mark" aria-hidden="true">
-                <svg viewBox="0 0 64 64" focusable="false">
-                    <rect class="pl-tile" width="64" height="64" rx="6"/>
-                    <path class="pl-glyph" d="M16 16h13c9.4 0 16 6.9 16 16s-6.6 16-16 16H16V16zm8 7v18h5c5.1 0 8.5-3.7 8.5-9S34.1 23 29 23h-5z"/>
-                    <circle class="pl-bead" cx="50" cy="47" r="4"/>
-                </svg>
-                <span class="page-loader-ring"></span>
-            </div>
-
-            <p class="page-loader-label">
-                <span class="page-loader-label-text">Cargando</span><span class="page-loader-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span>
-            </p>
-            <p class="page-loader-dest" id="page-loader-dest" hidden></p>
-
-            <div class="page-loader-bar" aria-hidden="true"><span></span></div>
-        </div>
-    </div>
-
     <!-- Filtro de «chispa» eléctrica para el borde de las tarjetas de proyecto -->
     <svg class="svg-defs" aria-hidden="true" focusable="false">
         <defs>
@@ -168,7 +139,7 @@
         </defs>
     </svg>
 
-    <a class="skip-link" href="#contenido" data-i18n="skip.link">Saltar al contenido</a>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
     <!-- ============================ CABECERA ============================ -->
     <header class="site-header" id="site-header">
@@ -179,13 +150,13 @@
 
             <nav class="nav" id="nav" aria-label="Navegación principal">
                 <ul class="nav-list">
-                    <li><a class="nav-link" href="#perfil" data-i18n="nav.perfil">Perfil</a></li>
-                    <li><a class="nav-link" href="#capacidades" data-i18n="nav.capacidades">Capacidades</a></li>
-                    <li><a class="nav-link" href="#proyectos" data-i18n="nav.proyectos">Proyectos</a></li>
-                    <li><a class="nav-link" href="#trayectoria" data-i18n="nav.trayectoria">Trayectoria</a></li>
-                    <li><a class="nav-link" href="#certificados" data-i18n="nav.certificados">Certificados</a></li>
-                    <li><a class="nav-link" href="#herramientas" data-i18n="nav.herramientas">Herramientas</a></li>
-                    <li><a class="nav-link" href="#contacto" data-i18n="nav.contacto">Contacto</a></li>
+                    <li><a class="nav-link" href="#perfil">Perfil</a></li>
+                    <li><a class="nav-link" href="#capacidades">Capacidades</a></li>
+                    <li><a class="nav-link" href="#proyectos">Proyectos</a></li>
+                    <li><a class="nav-link" href="#trayectoria">Trayectoria</a></li>
+                    <li><a class="nav-link" href="#certificados">Certificados</a></li>
+                    <li><a class="nav-link" href="#herramientas">Herramientas</a></li>
+                    <li><a class="nav-link" href="#contacto">Contacto</a></li>
                 </ul>
             </nav>
 
@@ -195,11 +166,6 @@
                         title="Alternar tema claro u oscuro">
                     <i class="ri-sun-line theme-icon theme-icon--light" aria-hidden="true"></i>
                     <i class="ri-moon-line theme-icon theme-icon--dark" aria-hidden="true"></i>
-                </button>
-
-                <button class="lang-toggle" id="lang-toggle" type="button"
-                        aria-label="Cambiar a inglés" title="Cambiar idioma">
-                    <span class="lang-text" aria-hidden="true">ES</span>
                 </button>
 
                 <button class="nav-toggle" id="nav-toggle" type="button"
@@ -226,21 +192,23 @@
 
                     <h1 class="hero-title" data-reveal>Dairon Orejuela<span class="hero-dot">.</span></h1>
 
-                    <p class="hero-role" data-reveal data-i18n="hero.role">Estudiante de Ingeniería de Telecomunicaciones e Informática</p>
+                    <p class="hero-role" data-reveal>Desarrollador de software · Estudiante de octavo semestre de Ingeniería en Telecomunicaciones e Informática</p>
 
-                    <p class="hero-summary" data-reveal data-i18n="hero.summary">
-                        Orientado al desarrollo de software: aplicaciones web, interfaces y
-                        experiencias digitales. Construyo proyectos reales y documento
-                        lo que aprendo en el camino.
+                    <p class="hero-rotator" aria-label="Software Developer, Web Developer, React, Angular y Vue.js, Python, SQL y bases de datos, redes, desarrollo asistido por IA">Software Developer · <strong data-rotator data-words="Web Developer|React, Angular &amp; Vue.js|Python &amp; FastAPI|SQL &amp; Databases|Networking|AI-Assisted Development" aria-hidden="true">Web Developer</strong><span class="caret" aria-hidden="true"></span></p>
+
+                    <p class="hero-summary" data-reveal>
+                        Enfocado en el desarrollo web, la creación de aplicaciones y el diseño de
+                        soluciones digitales. Transformo ideas en soluciones funcionales combinando
+                        tecnología, lógica de programación, diseño y buenas prácticas.
                     </p>
 
                     <div class="hero-actions">
                         <a class="btn btn-primary" href="#proyectos" data-reveal>
-                            <span data-i18n="hero.btn.projects">Ver proyectos</span> <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                            Ver proyectos <i class="ri-arrow-right-line" aria-hidden="true"></i>
                         </a>
-                        <a class="btn btn-ghost" href="#contacto" data-reveal data-i18n="hero.btn.contact">Contacto</a>
+                        <a class="btn btn-ghost" href="#contacto" data-reveal>Contacto</a>
                         <a class="btn btn-quiet" href="assets/CV_Dairon_Orejuela.pdf" download="CV_Dairon_Orejuela.pdf" data-reveal>
-                            <i class="ri-download-2-line" aria-hidden="true"></i> <span data-i18n="hero.btn.cv">Descargar CV</span>
+                            <i class="ri-download-2-line" aria-hidden="true"></i> Descargar CV
                         </a>
                     </div>
 
@@ -256,23 +224,23 @@
                     <div class="hero-photo" data-photo hidden></div>
 
                     <div class="spec" data-spec>
-                        <p class="spec-head"><span data-i18n="hero.spec.card">Ficha técnica</span><span data-i18n="nav.perfil">Perfil</span></p>
+                        <p class="spec-head"><span>Ficha técnica</span><span>Perfil</span></p>
                         <dl class="spec-list">
                             <div class="spec-row">
-                                <dt data-i18n="hero.spec.focus">Focus</dt>
-                                <dd data-i18n="hero.spec.focus.value">Web · UX/UI · Software</dd>
+                                <dt>Focus</dt>
+                                <dd>Web · UX/UI · Software</dd>
                             </div>
                             <div class="spec-row">
-                                <dt data-i18n="hero.spec.location">Ubicación</dt>
-                                <dd data-i18n="hero.spec.location.value">Colombia</dd>
+                                <dt>Ubicación</dt>
+                                <dd>Colombia</dd>
                             </div>
                             <div class="spec-row">
-                                <dt data-i18n="hero.spec.status">Estado</dt>
-                                <dd data-i18n="hero.spec.status.value">Estudiante · Desarrollador en formación</dd>
+                                <dt>Estado</dt>
+                                <dd>Estudiante · Desarrollador en formación</dd>
                             </div>
                         </dl>
                         <a class="spec-foot" href="#trayectoria">
-                            <span data-i18n="hero.spec.cta">Ver trayectoria</span> <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                            Ver trayectoria <i class="ri-arrow-right-line" aria-hidden="true"></i>
                         </a>
                     </div>
                 </aside>
@@ -291,36 +259,76 @@
             <div class="container">
                 <div class="split">
                     <header class="section-head">
-                        <p class="section-index" data-i18n="section.perfil">Perfil</p>
-                        <h2 class="section-title" data-i18n="section.perfil.title">Quién está detrás del código</h2>
+                        <p class="section-index">Perfil</p>
+                        <h2 class="section-title">Quién está detrás del código</h2>
                     </header>
 
                     <div class="prose">
-                        <p class="prose-lead" data-i18n="perfil.lead">
-                            Estudiante de Ingeniería de Telecomunicaciones e Informática,
-                            orientado al desarrollo de software, aplicaciones web, backend,
-                            bases de datos, inteligencia artificial y UX/UI.
+                        <p class="prose-lead">
+                            Estudiante de octavo semestre de Ingeniería en Telecomunicaciones e
+                            Informática y desarrollador de software, enfocado en el desarrollo web,
+                            la creación de aplicaciones y el diseño de soluciones digitales.
                         </p>
-                        <p data-i18n="perfil.p2">
-                            Combino la formación universitaria con la creación de interfaces y
-                            sitios web funcionales. Antes de la universidad obtuve el Tecnólogo
-                            en Desarrollo de Software (SENA, 2022), la base sobre la que sigo
-                            construyendo proyecto a proyecto.
+                        <p>
+                            He trabajado en proyectos personales y académicos con React, Angular,
+                            Vue.js, JavaScript, TypeScript, Python y FastAPI, además de bases de
+                            datos como MySQL y Supabase. También tengo conocimientos en redes y
+                            telecomunicaciones con Cisco Packet Tracer, y en entornos de desarrollo
+                            con Linux, Docker, Git, GitHub y Postman.
                         </p>
-                        <p data-i18n="perfil.p3">
-                            Mi forma de trabajar es directa: entender el problema, diseñar la
-                            solución, construirla y volver a revisarla. El siguiente tramo de mi
-                            camino apunta a React, Node.js y bases de datos para completar el
-                            desarrollo full-stack.
+                        <p>
+                            La inteligencia artificial forma parte importante de mi flujo de trabajo:
+                            la uso con ChatGPT, Claude, Gemini y otras herramientas para investigar,
+                            analizar problemas, revisar código, depurar errores y mejorar la
+                            documentación, manteniendo siempre el análisis y la validación de las
+                            soluciones.
+                        </p>
+                        <p>
+                            Antes de la universidad obtuve el Tecnólogo en Desarrollo de Software
+                            (SENA, 2022). Hoy busco seguir creciendo, participar en proyectos
+                            tecnológicos y desarrollar soluciones que combinen funcionalidad,
+                            innovación y buen diseño.
                         </p>
 
                         <blockquote class="pullquote">
-                            <p data-i18n="perfil.quote">«El aprendizaje es un viaje continuo. Cada proyecto es una oportunidad
+                            <p>«El aprendizaje es un viaje continuo. Cada proyecto es una oportunidad
                             para mejorar y cada error, una lección.»</p>
-                            <cite data-i18n="perfil.quote.author">Dairon Orejuela</cite>
+                            <cite>Dairon Orejuela</cite>
                         </blockquote>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- ===================== IA APLICADA AL DESARROLLO =================== -->
+        <section class="section" id="ia" data-section>
+            <div class="container">
+                <header class="section-head">
+                    <p class="section-index">Inteligencia artificial</p>
+                    <h2 class="section-title">IA aplicada al desarrollo</h2>
+                    <p class="section-lede">
+                        Integro herramientas de IA de manera activa en mi flujo de trabajo como
+                        desarrollador: no como sustituto del aprendizaje técnico, sino como
+                        amplificadores de productividad.
+                    </p>
+                </header>
+
+                <div class="ai-brands" role="list" aria-label="Herramientas de IA que uso">
+                    <span class="chip lg-openai" role="listitem">ChatGPT</span>
+                    <span class="chip lg-claude" role="listitem">Claude</span>
+                    <span class="chip lg-googlegemini" role="listitem">Gemini</span>
+                    <span class="chip" role="listitem">OpenCode</span>
+                    <span class="chip lg-deepseek" role="listitem">DeepSeek</span>
+                </div>
+
+                <ul class="ai-grid">
+                    <li class="ai-card" data-reveal><i class="ri-code-s-slash-line" aria-hidden="true"></i><h3>Código</h3><p>Generación, revisión y refactorización en JavaScript, TypeScript, Python y SQL.</p></li>
+                    <li class="ai-card" data-reveal><i class="ri-search-eye-line" aria-hidden="true"></i><h3>Investigación</h3><p>Tecnologías, frameworks y mejores prácticas, de forma guiada y eficiente.</p></li>
+                    <li class="ai-card" data-reveal><i class="ri-bug-line" aria-hidden="true"></i><h3>Depuración</h3><p>Análisis de stack traces, identificación de causas raíz y evaluación de soluciones.</p></li>
+                    <li class="ai-card" data-reveal><i class="ri-file-text-line" aria-hidden="true"></i><h3>Documentación</h3><p>READMEs, especificaciones de API y comentarios de código.</p></li>
+                    <li class="ai-card" data-reveal><i class="ri-node-tree" aria-hidden="true"></i><h3>Arquitectura</h3><p>Exploración y evaluación de alternativas de implementación.</p></li>
+                    <li class="ai-card" data-reveal><i class="ri-settings-4-line" aria-hidden="true"></i><h3>Automatización</h3><p>Optimización de procesos y automatización de tareas repetitivas.</p></li>
+                </ul>
             </div>
         </section>
 
@@ -328,9 +336,9 @@
         <section class="section" id="capacidades" data-section data-optional="areas">
             <div class="container">
                 <header class="section-head">
-                    <p class="section-index" data-i18n="section.capacidades">Capacidades</p>
-                    <h2 class="section-title" data-i18n="section.capacidades.title">Áreas de especialización</h2>
-                    <p class="section-lede" data-i18n="section.capacidades.lede">
+                    <p class="section-index">Capacidades</p>
+                    <h2 class="section-title">Áreas de especialización</h2>
+                    <p class="section-lede">
                         Agrupadas por disciplina, no por logo. Cada área resume qué sé
                         hacer y con qué tecnología lo aplico.
                     </p>
@@ -345,9 +353,9 @@
             <div class="container">
                 <header class="section-head section-head--row">
                     <div class="section-head-main">
-                        <p class="section-index" data-i18n="section.proyectos">Proyectos</p>
-                        <h2 class="section-title" data-i18n="section.proyectos.title">Trabajo seleccionado</h2>
-                        <p class="section-lede" data-i18n="section.proyectos.lede">
+                        <p class="section-index">Proyectos</p>
+                        <h2 class="section-title">Trabajo seleccionado</h2>
+                        <p class="section-lede">
                             Proyectos reales: aplicaciones desplegadas, proyectos de
                             hackathon, comercio web y material de enseñanza. Cada tarjeta
                             abre su detalle; desde ahí accedes al proyecto publicado.
@@ -361,7 +369,7 @@
 
                 <div class="project-grid" data-render="projects"></div>
 
-                <p class="note" data-i18n="projects.note">
+                <p class="note">
                     Solo aparecen proyectos verificados con sus tecnologías reales.
                     Aquellos con versión desplegada abren el sitio publicado en una
                     pestaña nueva.
@@ -373,9 +381,9 @@
         <section class="section" id="trayectoria" data-section data-optional="timeline">
             <div class="container">
                 <header class="section-head">
-                    <p class="section-index" data-i18n="section.trayectoria">Trayectoria</p>
-                    <h2 class="section-title" data-i18n="section.trayectoria.title">Formación y experiencia</h2>
-                    <p class="section-lede" data-i18n="section.trayectoria.lede">
+                    <p class="section-index">Trayectoria</p>
+                    <h2 class="section-title">Formación y experiencia</h2>
+                    <p class="section-lede">
                         Academia y proyectos diferenciados por tipo. Sin experiencia
                         laboral inventada: solo lo que está documentado.
                     </p>
@@ -389,9 +397,9 @@
         <section class="section" id="certificados" data-section data-optional="certificates" hidden>
             <div class="container">
                 <header class="section-head">
-                    <p class="section-index" data-i18n="section.certificados">Certificados</p>
-                    <h2 class="section-title" data-i18n="section.certificados.title">Certificaciones</h2>
-                    <p class="section-lede" data-i18n="section.certificados.lede">
+                    <p class="section-index">Certificados</p>
+                    <h2 class="section-title">Certificaciones</h2>
+                    <p class="section-lede">
                         Certificados emitidos por instituciones y programas oficiales,
                         con su institución y fecha. Selecciona uno para verlo ampliado.
                     </p>
@@ -405,9 +413,9 @@
         <section class="section" id="herramientas" data-section data-optional="tools">
             <div class="container">
                 <header class="section-head">
-                    <p class="section-index" data-i18n="section.herramientas">Herramientas</p>
-                    <h2 class="section-title" data-i18n="section.herramientas.title">Herramientas y tecnologías</h2>
-                    <p class="section-lede" data-i18n="section.herramientas.lede">
+                    <p class="section-index">Herramientas</p>
+                    <h2 class="section-title">Herramientas y tecnologías</h2>
+                    <p class="section-lede">
                         Herramientas, tecnologías y plataformas con las que construyo
                         y publico proyectos, agrupadas por función. Pasa el cursor o
                         toca una tarjeta para ver en qué la utilizo.
@@ -419,8 +427,8 @@
                          aria-label="Herramientas y tecnologías"></div>
                     <div class="view-toggle" data-tool-view role="group" aria-label="Modo de vista">
                         <span class="view-pill" aria-hidden="true"></span>
-                        <button class="view-btn" type="button" data-view="grid" aria-pressed="true"><i class="ri-layout-grid-line" aria-hidden="true"></i><span data-i18n="tools.view.grid">Cuadrícula</span></button>
-                        <button class="view-btn" type="button" data-view="wheel" aria-pressed="false"><i class="ri-loader-3-line" aria-hidden="true"></i><span data-i18n="tools.view.wheel">Ruleta</span></button>
+                        <button class="view-btn" type="button" data-view="grid" aria-pressed="true"><i class="ri-layout-grid-line" aria-hidden="true"></i>Cuadrícula</button>
+                        <button class="view-btn" type="button" data-view="wheel" aria-pressed="false"><i class="ri-loader-3-line" aria-hidden="true"></i>Ruleta</button>
                     </div>
                 </div>
 
@@ -433,9 +441,9 @@
         <section class="section" id="contacto" data-section>
             <div class="container">
                 <header class="section-head">
-                    <p class="section-index" data-i18n="section.contacto">Contacto</p>
-                    <h2 class="section-title" data-i18n="section.contacto.title">Hablemos del siguiente proyecto</h2>
-                    <p class="section-lede" data-i18n="section.contacto.lede">
+                    <p class="section-index">Contacto</p>
+                    <h2 class="section-title">Hablemos del siguiente proyecto</h2>
+                    <p class="section-lede">
                         ¿Una colaboración, una duda o una oportunidad? Escríbeme y te
                         respondo lo antes posible.
                     </p>
@@ -443,7 +451,7 @@
 
                 <div class="contact-grid">
                     <div class="contact-info">
-                        <p class="contact-lead" data-i18n="contact.lead">
+                        <p class="contact-lead">
                             El canal más directo es el correo. También encuentras el resto
                             de perfiles cuando están publicados.
                         </p>
@@ -452,49 +460,49 @@
 
                         <dl class="contact-facts">
                             <div>
-                                <dt data-i18n="contact.fact.location">Ubicación</dt>
-                                <dd data-i18n="contact.fact.location.value">Colombia</dd>
+                                <dt>Ubicación</dt>
+                                <dd>Colombia</dd>
                             </div>
                             <div>
-                                <dt data-i18n="contact.fact.profile">Perfil</dt>
-                                <dd data-i18n="contact.fact.profile.value">Estudiante · Desarrollador en formación</dd>
+                                <dt>Perfil</dt>
+                                <dd>Estudiante · Desarrollador en formación</dd>
                             </div>
                         </dl>
                     </div>
 
                     <form class="contact-form" id="contact-form" novalidate>
                         <div class="form-row">
-                            <label class="form-label" for="name" data-i18n="form.label.name">Nombre</label>
+                            <label class="form-label" for="name">Nombre</label>
                             <input class="form-control" type="text" id="name" name="name"
                                    autocomplete="name" aria-describedby="name-error" required>
-                            <p class="form-error" id="name-error" hidden data-i18n="form.error.name">Indica tu nombre.</p>
+                            <p class="form-error" id="name-error" hidden>Indica tu nombre.</p>
                         </div>
 
                         <div class="form-row">
-                            <label class="form-label" for="email" data-i18n="form.label.email">Correo</label>
+                            <label class="form-label" for="email">Correo</label>
                             <input class="form-control" type="email" id="email" name="email"
                                    autocomplete="email" aria-describedby="email-error" required>
-                            <p class="form-error" id="email-error" hidden data-i18n="form.error.email">Introduce un correo válido.</p>
+                            <p class="form-error" id="email-error" hidden>Introduce un correo válido.</p>
                         </div>
 
                         <div class="form-row">
-                            <label class="form-label" for="subject" data-i18n="form.label.subject">Asunto</label>
+                            <label class="form-label" for="subject">Asunto</label>
                             <input class="form-control" type="text" id="subject" name="subject"
                                    autocomplete="off">
                         </div>
 
                         <div class="form-row">
-                            <label class="form-label" for="message" data-i18n="form.label.message">Mensaje</label>
+                            <label class="form-label" for="message">Mensaje</label>
                             <textarea class="form-control" id="message" name="message" rows="5"
                                       aria-describedby="message-error" required></textarea>
-                            <p class="form-error" id="message-error" hidden data-i18n="form.error.message">Escribe un mensaje.</p>
+                            <p class="form-error" id="message-error" hidden>Escribe un mensaje.</p>
                         </div>
 
                         <button class="btn btn-primary btn-block" type="submit">
-                            <span data-i18n="form.btn.submit">Preparar mensaje</span> <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                            Preparar mensaje <i class="ri-arrow-right-line" aria-hidden="true"></i>
                         </button>
 
-                        <p class="form-hint" data-i18n="form.hint">
+                        <p class="form-hint">
                             Se abrirá tu aplicación de correo con el mensaje ya escrito.
                             Nada se envía hasta que tú lo confirmes.
                         </p>
@@ -515,7 +523,7 @@
                     <a class="brand" href="#inicio">
                         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><rect class="bm-tile" width="64" height="64" rx="6"/><path class="bm-glyph" d="M16 16h13c9.4 0 16 6.9 16 16s-6.6 16-16 16H16V16zm8 7v18h5c5.1 0 8.5-3.7 8.5-9S34.1 23 29 23h-5z"/><circle class="bm-bead" cx="50" cy="47" r="4"/></svg></span>
                     </a>
-                    <p class="footer-text" data-i18n="footer.tagline">
+                    <p class="footer-text">
                         Estudiante de Telecomunicaciones e Informática.
                         Desarrollo web, UX/UI y software en construcción constante.
                     </p>
@@ -523,32 +531,33 @@
                 </div>
 
                 <nav class="footer-col" aria-label="Secciones del sitio">
-                    <h2 class="footer-title" data-i18n="footer.sections">Secciones</h2>
+                    <h2 class="footer-title">Secciones</h2>
                     <ul class="footer-list">
-                        <li><a class="footer-nav-link" href="#perfil" data-i18n="nav.perfil">Perfil</a></li>
-                        <li><a class="footer-nav-link" href="#capacidades" data-i18n="nav.capacidades">Capacidades</a></li>
-                        <li><a class="footer-nav-link" href="#proyectos" data-i18n="nav.proyectos">Proyectos</a></li>
-                        <li><a class="footer-nav-link" href="#trayectoria" data-i18n="nav.trayectoria">Trayectoria</a></li>
-                        <li><a class="footer-nav-link" href="#certificados" data-i18n="nav.certificados">Certificados</a></li>
-                        <li><a class="footer-nav-link" href="#herramientas" data-i18n="nav.herramientas">Herramientas</a></li>
-                        <li><a class="footer-nav-link" href="#contacto" data-i18n="nav.contacto">Contacto</a></li>
+                        <li><a class="footer-nav-link" href="#perfil">Perfil</a></li>
+                        <li><a class="footer-nav-link" href="#ia">IA aplicada</a></li>
+                        <li><a class="footer-nav-link" href="#capacidades">Capacidades</a></li>
+                        <li><a class="footer-nav-link" href="#proyectos">Proyectos</a></li>
+                        <li><a class="footer-nav-link" href="#trayectoria">Trayectoria</a></li>
+                        <li><a class="footer-nav-link" href="#certificados">Certificados</a></li>
+                        <li><a class="footer-nav-link" href="#herramientas">Herramientas</a></li>
+                        <li><a class="footer-nav-link" href="#contacto">Contacto</a></li>
                     </ul>
                 </nav>
 
                 <div class="footer-col">
-                    <h2 class="footer-title" data-i18n="footer.work">Trabajo</h2>
+                    <h2 class="footer-title">Trabajo</h2>
                     <ul class="footer-list">
-                        <li><a href="#proyectos" data-i18n="footer.work.projects">Proyectos publicados</a></li>
-                        <li><a href="#capacidades" data-i18n="footer.work.skills">Áreas de especialización</a></li>
-                        <li><a href="#trayectoria" data-i18n="footer.work.journey">Formación</a></li>
-                        <li><a href="assets/CV_Dairon_Orejuela.pdf" download="CV_Dairon_Orejuela.pdf" data-i18n="footer.work.cv">Descargar CV</a></li>
+                        <li><a href="#proyectos">Proyectos publicados</a></li>
+                        <li><a href="#capacidades">Áreas de especialización</a></li>
+                        <li><a href="#trayectoria">Formación</a></li>
+                        <li><a href="assets/CV_Dairon_Orejuela.pdf" download="CV_Dairon_Orejuela.pdf">Descargar CV</a></li>
                     </ul>
                 </div>
             </div>
 
             <div class="footer-bottom">
-                <p>© <span data-year>2026</span> Dairon Orejuela. <span data-i18n="footer.copyright">Todos los derechos reservados.</span></p>
-                <p class="footer-note" data-i18n="footer.stack">HTML · CSS · JavaScript — sin frameworks.</p>
+                <p>© <span data-year>2026</span> Dairon Orejuela. Todos los derechos reservados.</p>
+                <p class="footer-note">HTML · CSS · JavaScript — sin frameworks.</p>
             </div>
         </div>
     </footer>
@@ -561,8 +570,7 @@
     <!-- ====================== LIGHTBOX DE CERTIFICADOS ==================== -->
     <dialog class="lightbox" id="cert-dialog" aria-labelledby="cert-dialog-title">
         <div class="lightbox-inner">
-            <button class="lightbox-close" type="button" data-dialog-close aria-label="Cerrar"
-                    data-i18n="dialog.close" data-i18n-attr="aria-label">
+            <button class="lightbox-close" type="button" data-dialog-close aria-label="Cerrar">
                 <i class="ri-close-line" aria-hidden="true"></i>
             </button>
 
@@ -588,8 +596,7 @@
     <dialog class="lightbox project-dialog" id="project-dialog"
             aria-labelledby="project-dialog-title">
         <div class="lightbox-inner">
-            <button class="lightbox-close" type="button" data-dialog-close aria-label="Cerrar detalle"
-                    data-i18n="dialog.close.detail" data-i18n-attr="aria-label">
+            <button class="lightbox-close" type="button" data-dialog-close aria-label="Cerrar detalle">
                 <i class="ri-close-line" aria-hidden="true"></i>
             </button>
 
@@ -605,23 +612,25 @@
                 <ul class="dialog-tech" id="project-dialog-tech"></ul>
                 <div class="dialog-actions">
                     <a class="btn btn-primary" id="project-dialog-demo" href="#" target="_blank"
-                       rel="noopener noreferrer" data-loader hidden>
-                        <span data-i18n="dialog.demo">Ver demo</span> <i class="ri-external-link-line" aria-hidden="true"></i>
+                       rel="noopener noreferrer" hidden>
+                        Ver demo <i class="ri-external-link-line" aria-hidden="true"></i>
+                        <span class="sr-only"> (se abre en una pestaña nueva)</span>
                     </a>
                     <a class="btn btn-ghost" id="project-dialog-repo" href="#" target="_blank"
-                       rel="noopener noreferrer" data-loader hidden>
-                        <span data-i18n="dialog.repo">Código</span> <i class="ri-github-line" aria-hidden="true"></i>
+                       rel="noopener noreferrer" hidden>
+                        Código <i class="ri-github-line" aria-hidden="true"></i>
+                        <span class="sr-only"> (se abre en una pestaña nueva)</span>
                     </a>
                     <a class="btn btn-ghost" id="project-dialog-preview" href="#" target="_blank"
-                       rel="noopener noreferrer" data-loader hidden>
-                        <span data-i18n="dialog.preview">Vista previa del despliegue</span>
+                       rel="noopener noreferrer" hidden>
+                        Vista previa del despliegue
+                        <span class="sr-only"> (se abre en una pestaña nueva)</span>
                     </a>
                 </div>
             </div>
         </div>
     </dialog>
 
-    <script src="js/loader.js"></script>
     <script src="js/vendor/gsap.min.js"></script>
     <script src="js/vendor/ScrollTrigger.min.js"></script>
     <script src="js/logos.js"></script>
@@ -639,5 +648,6 @@
     <script src="js/reading-progress.js"></script>
     <script src="js/cursor.js"></script>
     <script src="js/tech-motion.js"></script>
+    <script src="js/hero-3d.js"></script>
 </body>
 </html>

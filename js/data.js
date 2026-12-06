@@ -29,8 +29,8 @@ window.SITE = {
     profile: {
         // Ruta relativa a la fotografía profesional. Vacío = sin fotografía.
         // Si se rellena, la ficha técnica del hero se sustituye por la imagen.
-        photo: 'Perfil1.webp',
-        photoAlt: 'Dairon Orejuela'
+        photo: 'Perfil2.webp',
+        photoAlt: 'Dairon Orejuela trabajando en su portátil'
     },
 
     /* ---------------------------- Estadísticas --------------------------- */
@@ -48,12 +48,12 @@ window.SITE = {
     // url vacía => el enlace no se renderiza (ni en el hero ni en contacto).
     // external: true añade target="_blank" + rel="noopener noreferrer".
     links: [
-        { id: 'github',   label: 'GitHub',   url: '', icon: 'ri-github-fill',    external: true },
-        { id: 'linkedin', label: 'LinkedIn', url: '', icon: 'ri-linkedin-fill',  external: true },
+        { id: 'github',   label: 'GitHub',   url: 'https://github.com/daironstiven12', icon: 'ri-github-fill',    external: true },
+        { id: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/daironorejuela', icon: 'ri-linkedin-fill',  external: true },
         { id: 'email',    label: 'Email',    url: 'mailto:stiven3222177@gmail.com', icon: 'ri-mail-fill', external: false },
         { id: 'vercel',   label: 'Vercel',   url: '', icon: 'ri-flashlight-line', external: true },
         { id: 'netlify',  label: 'Netlify',  url: '', icon: 'ri-global-line',     external: true },
-        { id: 'cv',       label: 'CV',       url: '', icon: 'ri-article-line',    external: true }
+        { id: 'cv',       label: 'CV',       url: 'assets/CV_Dairon_Orejuela.pdf', icon: 'ri-article-line',    external: true }
     ],
 
     /* --------------------- Áreas de especialización ---------------------- */
@@ -63,7 +63,7 @@ window.SITE = {
             id: 'web',
             title: 'Web Development',
             description: 'Sitios y aplicaciones web construidos desde el marcado hasta la interacción, con foco en rendimiento y adaptación a cualquier pantalla.',
-            items: ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap'],
+            items: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'Angular', 'Vue.js', 'Next.js'],
             note: ''
         },
         {
@@ -77,8 +77,22 @@ window.SITE = {
             id: 'net',
             title: 'Telecommunications & Networking',
             description: 'Formación universitaria en curso en Ingeniería de Telecomunicaciones e Informática, base técnica sobre la que se apoya mi trabajo en software.',
-            items: [],
+            items: ['TCP/IP', 'VLAN', 'DHCP', 'Subnetting y VLSM', 'Routing estático', 'IoT'],
             note: 'En curso'
+        },
+        {
+            id: 'data',
+            title: 'Bases de datos',
+            description: 'Diseño de tablas y relaciones, consultas SQL y bases de datos conectadas a aplicaciones web, desde proyectos académicos hasta backends desplegados.',
+            items: ['MySQL', 'SQL', 'Supabase', 'SQLite'],
+            note: ''
+        },
+        {
+            id: 'ai',
+            title: 'IA aplicada al desarrollo',
+            description: 'Integro la IA en mi flujo diario como amplificador de productividad: investigar, revisar código, depurar errores y documentar, sin reemplazar el aprendizaje técnico.',
+            items: ['ChatGPT', 'Claude', 'Gemini', 'OpenCode', 'DeepSeek'],
+            note: ''
         },
         {
             id: 'learning',
@@ -190,7 +204,7 @@ window.SITE = {
             description: 'Autodiagnóstico de cumplimiento de la Ley 1581: evalúa la protección de datos de una organización, identifica brechas y propone recomendaciones con IA para cerrarlas.',
             category: 'Cumplimiento normativo',
             filter: 'Apps',
-            technologies: [],
+            technologies: ['React', 'FastAPI', 'Integración con IA'],
             status: '',
             image: 'assets/projects/cavaltec.jpg',
             previewIcon: '',
@@ -274,6 +288,37 @@ window.SITE = {
             repoUrl: '',
             year: ''
         }
+        ,
+        {
+            id: 'sistema-asistencia',
+            title: 'Sistema de Asistencia Universitaria',
+            context: 'Proyecto académico',
+            description: 'Sistema de registro y control de asistencia, con diseño de base de datos y lógica de negocio.',
+            category: 'Sistema académico',
+            filter: 'Apps',
+            technologies: ['Desarrollo web', 'Bases de datos relacionales'],
+            status: '',
+            image: '',
+            previewIcon: 'ri-user-follow-line',
+            demoUrl: '',
+            repoUrl: '',
+            year: ''
+        },
+        {
+            id: 'sistema-inventario',
+            title: 'Sistema de Inventario y Ventas',
+            context: 'Proyecto académico',
+            description: 'Sistema de inventario con gestión de ventas para un negocio de panadería, con diseño de base de datos y lógica de negocio.',
+            category: 'Sistema académico',
+            filter: 'Apps',
+            technologies: ['Desarrollo web', 'Bases de datos relacionales'],
+            status: '',
+            image: '',
+            previewIcon: 'ri-store-2-line',
+            demoUrl: '',
+            repoUrl: '',
+            year: ''
+        }
     ],
 
     /* ---------------------------- Herramientas --------------------------- */
@@ -305,6 +350,14 @@ window.SITE = {
                     desc: 'Herramienta de IA de apoyo durante el desarrollo; también usada como modelo en proyectos que consumen su API.'
                 },
                 {
+                    key: 'claude', name: 'Claude',
+                    desc: 'Generación, revisión y refactorización de código, y apoyo en investigación y documentación técnica.'
+                },
+                {
+                    key: 'deepseek', name: 'DeepSeek',
+                    desc: 'Herramienta de IA de apoyo para generar y revisar código en JavaScript, TypeScript, Python y SQL.'
+                },
+                {
                     key: 'openrouter', name: 'OpenRouter',
                     desc: 'Acceso a distintos modelos y APIs de inteligencia artificial desde un solo punto de integración.'
                 }
@@ -320,6 +373,8 @@ window.SITE = {
                 { key: 'powershell', name: 'Terminal / PowerShell', desc: 'Consola diaria en Windows: scripts, git y tareas de automatización.' },
                 { key: 'git', name: 'Git', desc: 'Control de versiones: ramas, commits e historial en todos los proyectos.' },
                 { key: 'github', name: 'GitHub', desc: 'Repositorios, revisión de código y fuente de verdad de mis proyectos.' },
+                { key: 'linux', name: 'Linux', desc: 'Entorno de trabajo y línea de comandos para desarrollo e infraestructura.' },
+                { key: 'postman', name: 'Postman', desc: 'Pruebas y documentación de APIs REST durante el desarrollo.' },
                 { key: 'docker', name: 'Docker', desc: 'Contenedores y docker-compose para levantar backends con base de datos de forma reproducible.' }
             ]
         },
@@ -336,6 +391,8 @@ window.SITE = {
                 { key: 'react', name: 'React', desc: 'Interfaces componentizadas; base de la mayoría de mis proyectos web.' },
                 { key: 'react', name: 'React Native', desc: 'Aplicaciones móviles multiplataforma con Expo.' },
                 { key: 'angular', name: 'Angular', desc: 'Paneles y administradores web con Angular + Bootstrap.' },
+                { key: 'vuedotjs', name: 'Vue.js', desc: 'Framework de interfaces reactivas que estoy explorando.' },
+                { key: 'nextdotjs', name: 'Next.js', desc: 'Framework de React para aplicaciones web con renderizado en servidor.' },
                 { key: 'vite', name: 'Vite', desc: 'Bundler y servidor de desarrollo con recarga instantánea.' },
                 { key: 'tailwindcss', name: 'Tailwind CSS', desc: 'Sistema de estilos utilitario para interfaces consistentes.' },
                 { key: 'bootstrap', name: 'Bootstrap', desc: 'Grid y componentes en proyectos con Bootstrap.' },
@@ -352,8 +409,38 @@ window.SITE = {
                 { key: 'fastapi', name: 'FastAPI', desc: 'APIs REST en Python con SQLAlchemy.' },
                 { key: 'nodedotjs', name: 'Node.js', desc: 'Backend y herramientas en el ecosistema JavaScript.' },
                 { key: 'nestjs', name: 'NestJS', desc: 'APIs estructuradas con módulos, guards, JWT y WebSockets.' },
+                { key: 'mysql', name: 'MySQL', desc: 'Bases de datos relacionales: diseño de tablas, relaciones y consultas SQL.' },
+                { key: 'supabase', name: 'Supabase', desc: 'Base de datos y backend como servicio para aplicaciones web.' },
+                { key: 'sqlite', name: 'SQLite', desc: 'Base de datos ligera para proyectos y prototipos.' },
                 { key: 'postgresql', name: 'PostgreSQL', desc: 'Base de datos principal en los backends con psycopg2/SQLAlchemy.' },
                 { key: 'prisma', name: 'Prisma', desc: 'ORM con esquema tipado y migraciones.' }
+            ]
+        },
+        {
+            group: 'Redes',
+            kind: 'tech',
+            icon: 'ri-router-line',
+            note: 'Formación en redes con Cisco Networking Academy y la Ingeniería de Telecomunicaciones: del direccionamiento IP a la simulación de redes e IoT.',
+            items: [
+                { key: 'cisco', name: 'Cisco Packet Tracer', desc: 'Simulación y configuración de redes e IoT.' },
+                { key: 'tcpip', name: 'TCP/IP', desc: 'Fundamentos de direccionamiento y comunicación entre redes.' },
+                { key: 'vlan', name: 'VLAN y DHCP', desc: 'Segmentación de redes y asignación dinámica de direcciones.' },
+                { key: 'vlsm', name: 'Subnetting y VLSM', desc: 'Diseño de subredes y direccionamiento eficiente.' },
+                { key: 'routing', name: 'Routing estático', desc: 'Configuración de rutas estáticas entre redes.' }
+            ]
+        },
+        {
+            group: 'Productividad',
+            kind: 'tool',
+            icon: 'ri-task-line',
+            note: '',
+            items: [
+                { key: 'excel', name: 'Microsoft Excel', desc: 'Organización y análisis de datos en hojas de cálculo.' },
+                { key: 'googlesheets', name: 'Google Sheets', desc: 'Hojas de cálculo colaborativas.' },
+                { key: 'trello', name: 'Trello', desc: 'Organización de tareas y seguimiento de proyectos.' },
+                { key: 'notion', name: 'Notion', desc: 'Notas, documentación y organización personal.' },
+                { key: 'canva', name: 'Canva', desc: 'Diseño de piezas gráficas y presentaciones.' },
+                { key: 'capcut', name: 'CapCut', desc: 'Edición de video.' }
             ]
         },
         {
@@ -378,9 +465,9 @@ window.SITE = {
         {
             type: 'formacion',
             title: 'Ingeniería en Telecomunicaciones e Informática',
-            org: '',
+            org: 'Universidad Tecnológica del Chocó (UTCH)',
             period: 'En curso',
-            description: 'Formación universitaria actual que combina la base de telecomunicaciones con el desarrollo de software.',
+            description: 'Programa con énfasis en redes de telecomunicaciones, sistemas de información, electrónica y desarrollo de software.',
             href: '',
             tags: []
         },
@@ -390,6 +477,24 @@ window.SITE = {
             org: 'SENA',
             period: '2022',
             description: 'Tecnología en Desarrollo de Software.',
+            href: '',
+            tags: []
+        },
+        {
+            type: 'formacion',
+            title: 'Inmersión Inteligencia Artificial en la Práctica',
+            org: 'Daxus Latam · Participación · 8 h',
+            period: 'Oct. 2026',
+            description: '',
+            href: '',
+            tags: []
+        },
+        {
+            type: 'formacion',
+            title: 'Fundamentos de la Ciberseguridad',
+            org: 'Google / Coursera',
+            period: 'Dic. 2024',
+            description: '',
             href: '',
             tags: []
         },
