@@ -48,12 +48,9 @@ window.SITE = {
     // url vacía => el enlace no se renderiza (ni en el hero ni en contacto).
     // external: true añade target="_blank" + rel="noopener noreferrer".
     links: [
-        { id: 'github',   label: 'GitHub',   url: 'https://github.com/daironstiven12', icon: 'ri-github-fill',    external: true },
-        { id: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/daironorejuela', icon: 'ri-linkedin-fill',  external: true },
-        { id: 'email',    label: 'Email',    url: 'mailto:stiven3222177@gmail.com', icon: 'ri-mail-fill', external: false },
-        { id: 'vercel',   label: 'Vercel',   url: '', icon: 'ri-flashlight-line', external: true },
-        { id: 'netlify',  label: 'Netlify',  url: '', icon: 'ri-global-line',     external: true },
-        { id: 'cv',       label: 'CV',       url: 'assets/CV_Dairon_Orejuela.pdf', icon: 'ri-article-line',    external: true }
+        { id: 'github',   label: 'GitHub',   labelKey: 'link.github',   handle: '@daironstiven12',      url: 'https://github.com/daironstiven12', icon: 'ri-github-fill',   external: true },
+        { id: 'linkedin', label: 'LinkedIn', labelKey: 'link.linkedin', handle: 'in/daironorejuela',    url: 'https://www.linkedin.com/in/daironorejuela', icon: 'ri-linkedin-fill', external: true },
+        { id: 'email',    label: 'Correo',   labelKey: 'link.email',    handle: 'stiven3222177',        url: 'mailto:stiven3222177@gmail.com', icon: 'ri-mail-fill', external: false }
     ],
 
     /* --------------------- Áreas de especialización ---------------------- */
@@ -61,21 +58,21 @@ window.SITE = {
     areas: [
         {
             id: 'web',
-            title: 'Web Development',
+            title: 'Desarrollo web',
             description: 'Sitios y aplicaciones web construidos desde el marcado hasta la interacción, con foco en rendimiento y adaptación a cualquier pantalla.',
             items: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'Angular', 'Vue.js', 'Next.js'],
             note: ''
         },
         {
             id: 'ux',
-            title: 'UX/UI Design',
+            title: 'Diseño UX/UI',
             description: 'Wireframes, prototipos e interfaces pensadas para la usabilidad: diseño que se explica solo y no necesita manual de instrucciones.',
-            items: ['Responsive Design', 'Wireframing', 'Prototipado', 'Usabilidad'],
+            items: ['Diseño responsive', 'Wireframes', 'Prototipos', 'Usabilidad'],
             note: ''
         },
         {
             id: 'net',
-            title: 'Telecommunications & Networking',
+            title: 'Telecomunicaciones y redes',
             description: 'Formación universitaria en curso en Ingeniería de Telecomunicaciones e Informática, base técnica sobre la que se apoya mi trabajo en software.',
             items: ['TCP/IP', 'VLAN', 'DHCP', 'Subnetting y VLSM', 'Routing estático', 'IoT'],
             note: 'En curso'
@@ -96,7 +93,7 @@ window.SITE = {
         },
         {
             id: 'learning',
-            title: 'Learning in Progress',
+            title: 'Aprendizaje continuo',
             description: 'Ruta de aprendizaje declarada hacia el desarrollo full-stack: siguiente etapa de estudio y de construcción de proyectos.',
             items: ['React', 'Node.js', 'Bases de datos'],
             note: ''
@@ -107,6 +104,7 @@ window.SITE = {
     // · demoUrl     => preview como enlace, tarjeta destacada y botón "Ver proyecto".
     // · Toda tarjeta con demoUrl abre ese despliegue al hacer clic (pestaña nueva).
     // · previewUrl  => despliegue secundario del mismo proyecto (vista previa).
+    // · previewAltUrl => tercer despliegue del mismo proyecto («Otra versión»).
     // · NO hay botón de repositorio: el código fuente no forma parte de la
     //   experiencia pública de la sección de proyectos.
     // · image vacía => se pinta una placa tipográfica (previewIcon) en vez de foto.
@@ -164,6 +162,7 @@ window.SITE = {
             image: 'assets/projects/dedicacion-eterna.jpg',
             previewIcon: '',
             demoUrl: 'https://dedicacioneterna.netlify.app/',
+            previewUrl: 'https://dedicacion-eterna.vercel.app/',
             repoUrl: '',
             year: ''
         },
@@ -269,7 +268,8 @@ window.SITE = {
             status: '',
             image: 'assets/projects/binova-ia.jpg',
             previewIcon: '',
-            demoUrl: 'https://gorgeous-gumption-576096.netlify.app/',
+            demoUrl: 'https://binova-ia.netlify.app/',
+            previewUrl: 'https://web-contenedor.vercel.app/',
             repoUrl: '',
             year: ''
         },
@@ -285,10 +285,55 @@ window.SITE = {
             image: 'assets/projects/py-logica.jpg',
             previewIcon: '',
             demoUrl: 'https://thunderous-kitten-3bb002.netlify.app/',
+            previewUrl: 'https://web-admin-orpin-three.vercel.app/',
             repoUrl: '',
             year: ''
-        }
-        ,
+        },
+        {
+            id: 'barberia-jacob',
+            title: 'Barbería Jacob',
+            context: 'Barbería en Villanueva · Medellín',
+            description: 'Sitio de barbería en Medellín con servicios, tienda, promociones, galería, horarios, reserva de cita en línea y panel administrativo.',
+            category: 'Sitio y reservas',
+            filter: 'Web',
+            technologies: ['HTML', 'CSS', 'JavaScript'],
+            status: '',
+            image: 'assets/projects/barberia-jacob.jpg',
+            previewIcon: '',
+            demoUrl: 'https://barberiajacob.vercel.app/',
+            repoUrl: '',
+            year: ''
+        },
+        {
+            id: 'ingenio-digital',
+            title: 'Ingenio Digital',
+            context: 'Organización tecnológica',
+            description: 'Sitio corporativo de Ingenio Digital: presentación de la organización, servicios, proyectos desplegados y canales de contacto.',
+            category: 'Sitio corporativo',
+            filter: 'Web',
+            technologies: ['Next.js'],
+            status: '',
+            image: 'assets/projects/ingenio-digital.jpg',
+            previewIcon: '',
+            demoUrl: 'https://ingenio-digital-dsjb.vercel.app/',
+            repoUrl: '',
+            year: ''
+        },
+        {
+            id: 'emergencias-quibdo',
+            title: 'Emergencias Quibdó',
+            context: 'Caracterización en tiempo real',
+            description: 'Formulario de caracterización de emergencias en Quibdó: ubicación GPS, datos del hogar, estado de la vivienda, necesidades, prioridad y evidencia fotográfica.',
+            category: 'Aplicación de campo',
+            filter: 'Apps',
+            technologies: ['HTML', 'CSS', 'JavaScript', 'Leaflet'],
+            status: '',
+            image: 'assets/projects/emergencias-quibdo.jpg',
+            previewIcon: '',
+            demoUrl: 'https://venerable-croissant-b45f45.netlify.app/',
+            repoUrl: '',
+            year: ''
+        },
         {
             id: 'sistema-asistencia',
             title: 'Sistema de Asistencia Universitaria',
@@ -298,9 +343,11 @@ window.SITE = {
             filter: 'Apps',
             technologies: ['Desarrollo web', 'Bases de datos relacionales'],
             status: '',
-            image: '',
+            image: 'assets/projects/sistema-asistencia.jpg',
             previewIcon: 'ri-user-follow-line',
-            demoUrl: '',
+            demoUrl: 'https://asistencia-utch-dsbj.vercel.app/',
+            previewUrl: 'https://sistema-asistencia-dsjb.vercel.app/',
+            previewAltUrl: 'https://asistencias-utch.vercel.app/',
             repoUrl: '',
             year: ''
         },
@@ -313,9 +360,9 @@ window.SITE = {
             filter: 'Apps',
             technologies: ['Desarrollo web', 'Bases de datos relacionales'],
             status: '',
-            image: '',
+            image: 'assets/projects/sistema-inventario.jpg',
             previewIcon: 'ri-store-2-line',
-            demoUrl: '',
+            demoUrl: 'https://panaderia-la-reina-phi.vercel.app/',
             repoUrl: '',
             year: ''
         }
@@ -389,7 +436,7 @@ window.SITE = {
                 { key: 'javascript', name: 'JavaScript', desc: 'Lógica de interfaz, eventos y comportamiento en cliente.' },
                 { key: 'typescript', name: 'TypeScript', desc: 'Tipado estático en proyectos React de mayor tamaño.' },
                 { key: 'react', name: 'React', desc: 'Interfaces componentizadas; base de la mayoría de mis proyectos web.' },
-                { key: 'react', name: 'React Native', desc: 'Aplicaciones móviles multiplataforma con Expo.' },
+                { key: 'react', tkey: 'react-native', name: 'React Native', desc: 'Aplicaciones móviles multiplataforma con Expo.' },
                 { key: 'angular', name: 'Angular', desc: 'Paneles y administradores web con Angular + Bootstrap.' },
                 { key: 'vuedotjs', name: 'Vue.js', desc: 'Framework de interfaces reactivas que estoy explorando.' },
                 { key: 'nextdotjs', name: 'Next.js', desc: 'Framework de React para aplicaciones web con renderizado en servidor.' },
@@ -451,8 +498,8 @@ window.SITE = {
             items: [
                 { key: 'vercel', name: 'Vercel', desc: 'Despliegue continuo de frontends con dominio propio.' },
                 { key: 'netlify', name: 'Netlify', desc: 'Publicación de sitios estáticos con despliegue automático.' },
-                { key: 'github', name: 'GitHub Pages', desc: 'Publicación directa desde el repositorio.' },
-                { key: 'expo', name: 'Expo / EAS', desc: 'Compilación y distribución de apps móviles con EAS Build.' }
+                { key: 'github', tkey: 'github-pages', name: 'GitHub Pages', desc: 'Publicación directa desde el repositorio.' },
+                { key: 'expo', tkey: 'eas', name: 'Expo / EAS', desc: 'Compilación y distribución de apps móviles con EAS Build.' }
             ]
         }
     ],
