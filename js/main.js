@@ -44,18 +44,17 @@
 
     function pad2(n) { return n < 10 ? '0' + n : String(n); }
 
-    /* Helper de traducción (fallback a la clave si no existe). */
-    function t(key) {
+    /* Helper de traducción. Sin I18N (o sin clave) se usa el texto original. */
+    function t(key, fallback) {
         if (window.I18N && typeof window.I18N.t === 'function') {
-            return window.I18N.t(key);
+            return window.I18N.t(key, fallback);
         }
-        return key;
+        return fallback !== undefined ? fallback : '';
     }
 
     /* Traduce una clave y, si no existe, usa el valor original de data.js. */
     function localized(key, fallback) {
-        var text = t(key);
-        return text === key ? val(fallback) : text;
+        return t(key, val(fallback));
     }
 
     function getLang() {
@@ -65,9 +64,21 @@
         return 'es';
     }
 
-    var TYPE_LABELS = {};
+    function techName(name) {
+        if (window.I18N && typeof window.I18N.tech === 'function') {
+            return window.I18N.tech(name);
+        }
+        return name;
+    }
+
+    var TYPE_LABELS = {
+        formacion: 'Formación',
+        proyecto: 'Proyecto',
+        hackathon: 'Hackathon',
+        investigacion: 'Investigación'
+    };
     function typeLabel(type) {
-        return t('timeline.type.' + type) || type;
+        return localized('timeline.type.' + type, TYPE_LABELS[type] || type);
     }
 
     var SITE = window.SITE || {};
@@ -111,13 +122,19 @@
 
     /* --- Traducir elementos estáticos del HTML que tienen data-i18n --- */
     function translateStaticUI() {
+        if (window.I18N && typeof window.I18N.updatePageTranslations === 'function') {
+            window.I18N.updatePageTranslations();
+            return;
+        }
+
         qsa('[data-i18n]').forEach(function (el) {
             var key = el.getAttribute('data-i18n');
             var attr = el.getAttribute('data-i18n-attr');
+            var fallback = attr ? (el.getAttribute(attr) || '') : el.textContent;
             if (attr) {
-                el.setAttribute(attr, t(key));
+                el.setAttribute(attr, t(key, fallback));
             } else {
-                el.textContent = t(key);
+                el.textContent = t(key, fallback);
             }
         });
     }
@@ -131,19 +148,19 @@
 
             box.innerHTML = links.map(function (l) {
                 var url = val(l.url);
-                var label = val(l.label) || 'Enlace';
-                var newTab = t('dialog.newtab');
+                var label = has(l.labelKey) ? localized(l.labelKey, l.label) : (val(l.label) || 'Enlace');
+                var newTab = t('dialog.newtab', ' (se abre en una pestaña nueva)');
                 var attrs = l.external
                     ? ' target="_blank" rel="noopener noreferrer" title="' + esc(label) + ' ' + esc(newTab) + '"'
                     : '';
 
                 if (variant === 'contact') {
-                    var shown = url.replace(/^mailto:/i, '');
+                    var shown = val(l.handle);
                     return '<a href="' + esc(url) + '"' + attrs +
-                        ' aria-label="' + esc(label) + ': ' + esc(shown) + '">' +
+                        ' aria-label="' + esc(label) + (shown ? ': ' + esc(shown) : '') + '">' +
                         icon(l.icon) +
                         '<span class="link-label">' + esc(label) + '</span>' +
-                        '<span class="link-value">' + esc(shown) + '</span>' +
+                        (shown ? '<span class="link-user">' + esc(shown) + '</span>' : '') +
                         '</a>';
                 }
 
@@ -172,29 +189,18 @@
             if (!a) return '';
             var baseKey = areaKeyMap[a.id] || ('area.' + a.id);
 
-            // Traducir título y descripción si existen claves
-            var title = t(baseKey + '.title');
-            if (title === baseKey + '.title') title = val(a.title); // fallback al data.js
-
-            var desc = t(baseKey + '.desc');
-            if (desc === baseKey + '.desc') desc = val(a.description);
+            var title = localized(baseKey + '.title', a.title);
+            var desc = localized(baseKey + '.desc', a.description);
 
             var items = arr(a.items);
-            // Traducir items si hay una clave de array
-            var itemsKey = baseKey + '.items';
-            if (window.I18N && window.I18N.TRANSLATIONS && window.I18N.TRANSLATIONS[itemsKey]) {
-                var translatedItems = t(itemsKey);
-                if (Array.isArray(translatedItems)) items = translatedItems;
-            }
+            var translatedItems = t(baseKey + '.items', items);
+            if (Array.isArray(translatedItems)) items = translatedItems;
 
             var chips = items.filter(has).map(function (item) {
                 return '<span class="chip">' + esc(item) + '</span>';
             }).join('');
 
-            // Note
-            var note = val(a.note);
-            var noteKey = baseKey + '.note';
-            if (t(noteKey) !== noteKey) note = t(noteKey);
+            var note = has(a.note) ? localized(baseKey + '.note', a.note) : '';
 
             return '<article class="area" data-reveal>' +
                 '<h3 class="area-title">' + esc(title) + '</h3>' +
@@ -216,6 +222,7 @@
             var id = has(p.id) ? 'proyecto-' + val(p.id) : 'proyecto-' + i;
             var demo = has(p.demoUrl) ? val(p.demoUrl) : '';
             var previewUrl = has(p.previewUrl) ? val(p.previewUrl) : '';
+            var previewAltUrl = has(p.previewAltUrl) ? val(p.previewAltUrl) : '';
             var baseKey = 'project.' + (has(p.id) ? val(p.id) : i);
             var title = localized(baseKey + '.title', p.title);
             var description = localized(baseKey + '.desc', p.description);
@@ -252,7 +259,7 @@
             if (has(p.year)) meta += '<span>' + esc(p.year) + '</span>';
 
             /* --- Tecnologías confirmadas --- */
-            var tech = arr(p.technologies).filter(has);
+            var tech = arr(p.technologies).filter(has).map(techName);
 
             /* --- Acciones: detalle siempre; despliegues solo si existen --- */
             var actions = '<button class="btn btn-ghost" type="button" data-project-detail>' +
@@ -265,6 +272,11 @@
             if (previewUrl) {
                 actions += '<a class="btn btn-ghost" href="' + esc(previewUrl) + '"' +
                     ' target="_blank" rel="noopener noreferrer" data-loader>' + esc(t('project.btn.preview')) +
+                    '</a>';
+            }
+            if (previewAltUrl) {
+                actions += '<a class="btn btn-ghost" href="' + esc(previewAltUrl) + '"' +
+                    ' target="_blank" rel="noopener noreferrer" data-loader>' + esc(t('project.btn.preview2')) +
                     '</a>';
             }
 
@@ -376,6 +388,8 @@
             'Desarrollo': 'tools.group.dev',
             'Frontend': 'tools.group.frontend',
             'Backend y datos': 'tools.group.backend',
+            'Redes': 'tools.group.net',
+            'Productividad': 'tools.group.productivity',
             'Despliegue': 'tools.group.deploy'
         };
 
@@ -387,19 +401,15 @@
             if (!items.length) return '';
 
             var groupKey = groupKeyMap[g.group];
-            var groupTitle = groupKey ? t(groupKey) : val(g.group);
-            if (groupTitle === groupKey) groupTitle = val(g.group);
+            var groupTitle = groupKey ? localized(groupKey, g.group) : val(g.group);
 
             var label = (has(g.icon)
                 ? '<i class="' + esc(g.icon) + '" aria-hidden="true"></i>'
                 : '') + esc(groupTitle);
 
-            // Note
-            var note = val(g.note);
-            if (groupKey) {
-                var noteKey = groupKey + '.note';
-                if (t(noteKey) !== noteKey) note = t(noteKey);
-            }
+            var note = has(g.note) && groupKey
+                ? localized(groupKey + '.note', g.note)
+                : val(g.note);
 
             return '<section class="tool-cat" data-reveal>' +
                 '<h3 class="tool-cat-head">' + label + '</h3>' +
@@ -418,13 +428,9 @@
                             svg + '</span>'
                         : '';
 
-                    // Traducir nombre y desc
-                    var nameKey = 'tool.' + it.key;
-                    var descKey = 'tool.' + it.key + '.desc';
-                    var name = t(nameKey);
-                    if (name === nameKey) name = val(it.name);
-                    var desc = t(descKey);
-                    if (desc === descKey) desc = val(it.desc);
+                    var tkey = has(it.tkey) ? val(it.tkey) : it.key;
+                    var name = localized('tool.' + tkey, it.name);
+                    var desc = localized('tool.' + tkey + '.desc', it.desc);
 
                     // Actualizar tip con desc traducido
                     if (has(desc)) {
@@ -601,41 +607,15 @@
     }
 
     function updateOtherTranslations() {
-        // Update project counts
         var count = qs('[data-count="projects"]');
         if (count && SITE.projects) {
             count.textContent = pad2(SITE.projects.length);
         }
-        
-        // Update hero spec translations
-        updateHeroSpecTranslations();
-    }
-    
-    function updateHeroSpecTranslations() {
-        var specHead = qs('.spec-head');
-        if (specHead) {
-            var focusSpan = specHead.querySelector('span:first-child');
-            if (focusSpan) focusSpan.textContent = t('hero.spec.card');
-            var profileSpan = specHead.querySelector('span:last-child');
-            if (profileSpan) profileSpan.textContent = t('nav.perfil');
-        }
-        
-        // Update spec rows
-        var specRows = qsa('.spec-row');
-        if (specRows.length >= 3) {
-            specRows[0].querySelector('dt').textContent = t('hero.spec.focus');
-            specRows[0].querySelector('dd').textContent = t('hero.spec.focus.value');
-            specRows[1].querySelector('dt').textContent = t('hero.spec.location');
-            specRows[1].querySelector('dd').textContent = t('hero.spec.location.value');
-            specRows[2].querySelector('dt').textContent = t('hero.spec.status');
-            specRows[2].querySelector('dd').textContent = t('hero.spec.status.value');
-        }
-        
-        // Update hero spec CTA
-        var specCta = qs('.spec-foot');
-        if (specCta) {
-            var ctaText = specCta.querySelector('span');
-            if (ctaText) ctaText.textContent = t('hero.spec.cta');
+
+        var navToggle = qs('#nav-toggle');
+        if (navToggle) {
+            var open = navToggle.getAttribute('aria-expanded') === 'true';
+            navToggle.setAttribute('aria-label', t(open ? 'nav.close' : 'nav.open', open ? 'Cerrar menú' : 'Abrir menú'));
         }
     }
 
@@ -725,6 +705,10 @@
 
         qsa('.nav-link', nav).forEach(function (link) {
             link.addEventListener('click', function () { setOpen(false); });
+        });
+
+        qsa('[data-lang-toggle]', nav).forEach(function (btn) {
+            btn.addEventListener('click', function () { setOpen(false); });
         });
 
         window.addEventListener('resize', function () {
@@ -914,14 +898,14 @@
                 '\n\n— ' + val(name.value) + ' (' + val(email.value) + ')';
 
             var href = 'mailto:' + destination +
-                '?subject=' + encodeURIComponent(val(subject.value) || 'Mensaje desde tu portafolio') +
+                '?subject=' + encodeURIComponent(val(subject.value) || t('form.subject.default', 'Mensaje desde tu portafolio')) +
                 '&body=' + encodeURIComponent(body);
 
             window.location.href = href;
 
             if (status) {
                 status.hidden = false;
-                status.textContent = t('form.status.sent').replace('{email}', destination);
+                status.textContent = t('form.status.sent');
             }
 
             form.reset();
@@ -1017,21 +1001,30 @@
     /* ============================ IDIOMA ================================= */
 
     function setupLangToggle() {
-        var btn = qs('#lang-toggle');
-        if (!btn) return;
+        var buttons = qsa('[data-lang-toggle], #lang-toggle');
+        if (!buttons.length) return;
 
-        var lang = getLang();
-        var textSpan = qs('.lang-text', btn);
-        if (textSpan) textSpan.textContent = lang.toUpperCase();
+        buttons.forEach(function (btn) {
+            var textSpan = qs('.lang-text', btn);
+            if (textSpan) textSpan.textContent = getLang().toUpperCase();
 
-        btn.setAttribute('aria-label', t('lang.toggle'));
-        btn.setAttribute('title', t('lang.toggle'));
-
-        btn.addEventListener('click', function () {
-            if (window.I18N && typeof window.I18N.toggleLang === 'function') {
-                window.I18N.toggleLang();
-            }
+            btn.addEventListener('click', function () {
+                var active = qs('[data-lang-toggle][aria-pressed="true"], #lang-toggle[aria-pressed="true"]');
+                if (window.I18N && typeof window.I18N.toggleLang === 'function') {
+                    window.I18N.toggleLang();
+                }
+                if (active) active.focus();
+            });
         });
+
+        if (window.I18N && typeof window.I18N.updateLanguageToggle === 'function') {
+            window.I18N.updateLanguageToggle();
+        } else {
+            buttons.forEach(function (btn) {
+                btn.setAttribute('aria-label', t('lang.toggle', 'Cambiar idioma'));
+                btn.setAttribute('title', t('lang.toggle', 'Cambiar idioma'));
+            });
+        }
     }
 
     /* Al cambiar de idioma, los bloques generados desde js/data.js deben

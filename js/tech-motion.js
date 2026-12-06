@@ -19,21 +19,48 @@
         return (typeof s === 'string' && s.indexOf('<svg') === 0) ? s : '';
     }
 
+    function t(key, fallback) {
+        if (window.I18N && typeof window.I18N.t === 'function') {
+            return window.I18N.t(key, fallback);
+        }
+        return fallback;
+    }
+
+    function nameOf(item) {
+        return t('tool.' + item.tkey, item.name || item.key);
+    }
+
+    function descOf(item) {
+        return t('tool.' + item.tkey + '.desc', item.desc || '');
+    }
+
     /* Lista plana de herramientas con logo */
     var items = [];
     (SITE.tools || []).forEach(function (g) {
         (g.items || []).forEach(function (it) {
             if (!it || !it.key || !logoOf(it.key)) return;
             if (items.some(function (x) { return x.key === it.key; })) return;
-            items.push({ key: it.key, name: it.name || it.key, desc: it.desc || '', kind: g.kind || 'tool' });
+            items.push({
+                key: it.key,
+                tkey: it.tkey || it.key,
+                name: it.name || it.key,
+                desc: it.desc || '',
+                kind: g.kind || 'tool'
+            });
         });
     });
+
+    var marqueeGeneration = 0;
+    var marqueeBound = false;
+    var marqueeState = null;
+    var wheelRefresh = null;
 
     /* ------------------------- Marquesina ------------------------------ */
     function buildMarquee() {
         var rows = qsa('[data-marquee]');
         if (!rows.length || !items.length) return;
         var anims = [];
+        var generation = ++marqueeGeneration;
 
         rows.forEach(function (row, idx) {
             var kind = row.getAttribute('data-marquee');
@@ -45,7 +72,7 @@
                 return '<ul class="marquee-set"' + (hidden ? ' aria-hidden="true"' : '') + '>' +
                     list.map(function (i) {
                         return '<li class="mq-item lg-' + esc(i.key) + '"><span class="mq-logo">' +
-                            logoOf(i.key) + '</span>' + esc(i.name) + '</li>';
+                            logoOf(i.key) + '</span>' + esc(nameOf(i)) + '</li>';
                     }).join('') + '</ul>';
             }
             row.innerHTML = set(false) + set(true) + set(true);
@@ -62,28 +89,44 @@
         if (!anims.length) return;
 
         var box = qs('.marquee');
-        var hover = false, rate = 1, target = 1, lastY = window.scrollY, lastT = performance.now();
-        box.addEventListener('pointerenter', function () { hover = true; });
-        box.addEventListener('pointerleave', function () { hover = false; });
+        if (!marqueeState) {
+            marqueeState = {
+                hover: false,
+                rate: 1,
+                target: 1,
+                lastY: window.scrollY,
+                lastT: performance.now(),
+                anims: []
+            };
+        }
+        marqueeState.anims = anims;
 
-        window.addEventListener('scroll', function () {
-            var now = performance.now(), dy = Math.abs(window.scrollY - lastY);
-            var v = dy / Math.max(16, now - lastT);
-            target = 1 + Math.min(v * 1.4, 5);
-            lastY = window.scrollY; lastT = now;
-        }, { passive: true });
+        if (!marqueeBound) {
+            marqueeBound = true;
+            box.addEventListener('pointerenter', function () { marqueeState.hover = true; });
+            box.addEventListener('pointerleave', function () { marqueeState.hover = false; });
+
+            window.addEventListener('scroll', function () {
+                var now = performance.now(), dy = Math.abs(window.scrollY - marqueeState.lastY);
+                var v = dy / Math.max(16, now - marqueeState.lastT);
+                marqueeState.target = 1 + Math.min(v * 1.4, 5);
+                marqueeState.lastY = window.scrollY;
+                marqueeState.lastT = now;
+            }, { passive: true });
+
+            document.addEventListener('visibilitychange', function () {
+                marqueeState.anims.forEach(function (a) { document.hidden ? a.pause() : a.play(); });
+            });
+        }
 
         (function loop() {
-            var goal = hover ? 0.12 : target;
-            rate += (goal - rate) * 0.08;
-            target += (1 - target) * 0.05;
-            anims.forEach(function (a) { a.playbackRate = rate; });
+            if (generation !== marqueeGeneration) return;
+            var goal = marqueeState.hover ? 0.12 : marqueeState.target;
+            marqueeState.rate += (goal - marqueeState.rate) * 0.08;
+            marqueeState.target += (1 - marqueeState.target) * 0.05;
+            anims.forEach(function (a) { a.playbackRate = marqueeState.rate; });
             requestAnimationFrame(loop);
         })();
-
-        document.addEventListener('visibilitychange', function () {
-            anims.forEach(function (a) { document.hidden ? a.pause() : a.play(); });
-        });
     }
 
     /* --------------------- Puntos de marca en chips -------------------- */
@@ -99,6 +142,7 @@
         items.forEach(function (i) {
             map[i.key] = i.key;
             map[i.name.toLowerCase()] = i.key;
+            map[nameOf(i).toLowerCase()] = i.key;
         });
         Object.keys(alias).forEach(function (k) { if (map[alias[k]] || logoOf(alias[k])) map[k] = alias[k]; });
         qsa('.chip').forEach(function (c) {
@@ -117,15 +161,16 @@
 
         var n = items.length, step = 360 / n;
         host.innerHTML =
-            '<div class="wheel-stage" tabindex="0" role="group" aria-roledescription="ruleta" ' +
-            'aria-label="Ruleta de tecnologías. Usa las flechas izquierda y derecha.">' +
+            '<div class="wheel-stage" tabindex="0" role="group" ' +
+            'aria-roledescription="' + esc(t('tools.wheel.roledescription', 'ruleta')) + '" ' +
+            'aria-label="' + esc(t('tools.wheel.aria', 'Ruleta de herramientas') + '. ' + t('tools.wheel.hint', 'Usa las flechas izquierda y derecha.')) + '">' +
             '<div class="wheel-ring"></div></div>' +
             '<div class="wheel-info" aria-live="polite"><div class="wheel-info-name"></div>' +
             '<p class="wheel-info-desc"></p></div>' +
             '<div class="wheel-actions">' +
-            '<button type="button" class="wheel-btn" data-w="prev" aria-label="Anterior"><i class="ri-arrow-left-s-line" aria-hidden="true"></i></button>' +
-            '<button type="button" class="wheel-btn wheel-btn--spin" data-w="spin"><i class="ri-shuffle-line" aria-hidden="true"></i> Girar ruleta</button>' +
-            '<button type="button" class="wheel-btn" data-w="next" aria-label="Siguiente"><i class="ri-arrow-right-s-line" aria-hidden="true"></i></button>' +
+            '<button type="button" class="wheel-btn" data-w="prev" aria-label="' + esc(t('tools.wheel.prev', 'Herramienta anterior')) + '"><i class="ri-arrow-left-s-line" aria-hidden="true"></i></button>' +
+            '<button type="button" class="wheel-btn wheel-btn--spin" data-w="spin"><i class="ri-shuffle-line" aria-hidden="true"></i> ' + esc(t('tools.wheel.spin', 'Girar ruleta')) + '</button>' +
+            '<button type="button" class="wheel-btn" data-w="next" aria-label="' + esc(t('tools.wheel.next', 'Herramienta siguiente')) + '"><i class="ri-arrow-right-s-line" aria-hidden="true"></i></button>' +
             '</div>';
 
         var stage = qs('.wheel-stage', host), ring = qs('.wheel-ring', host);
@@ -134,7 +179,7 @@
             var d = document.createElement('div');
             d.className = 'wheel-item lg-' + it.key;
             d.innerHTML = '<span class="wheel-logo" aria-hidden="true">' + logoOf(it.key) +
-                '</span><span class="wheel-name">' + esc(it.name) + '</span>';
+                '</span><span class="wheel-name">' + esc(nameOf(it)) + '</span>';
             d.addEventListener('click', function () { if (!moved) goTo(i); });
             ring.appendChild(d);
             return d;
@@ -164,8 +209,8 @@
                 if (active > -1) els[active].classList.remove('is-front');
                 active = best;
                 els[best].classList.add('is-front');
-                nameEl.textContent = items[best].name;
-                descEl.textContent = items[best].desc;
+                nameEl.textContent = nameOf(items[best]);
+                descEl.textContent = descOf(items[best]);
             }
         }
 
@@ -262,6 +307,23 @@
         window.addEventListener('resize', function () { size(); render(); placePill(); });
         size(); render(); placePill();
         window.addEventListener('load', placePill);
+
+        var stageEl = stage;
+        wheelRefresh = function () {
+            els.forEach(function (el, i) {
+                var name = qs('.wheel-name', el);
+                if (name) name.textContent = nameOf(items[i]);
+            });
+            stageEl.setAttribute('aria-roledescription', t('tools.wheel.roledescription', 'ruleta'));
+            stageEl.setAttribute('aria-label', t('tools.wheel.aria', 'Ruleta de herramientas') + '. ' + t('tools.wheel.hint', 'Usa las flechas izquierda y derecha.'));
+            qs('[data-w="prev"]', host).setAttribute('aria-label', t('tools.wheel.prev', 'Herramienta anterior'));
+            qs('[data-w="next"]', host).setAttribute('aria-label', t('tools.wheel.next', 'Herramienta siguiente'));
+            qs('[data-w="spin"]', host).lastChild.textContent = ' ' + t('tools.wheel.spin', 'Girar ruleta');
+            if (active > -1) {
+                nameEl.textContent = nameOf(items[active]);
+                descEl.textContent = descOf(items[active]);
+            }
+        };
     }
 
     /* ------------------ Línea de trayectoria que se dibuja ------------- */
@@ -286,11 +348,18 @@
         update();
     }
 
+    function refreshTexts() {
+        try { buildMarquee(); } catch (e) { /* noop */ }
+        try { brandChips(); } catch (e) { /* noop */ }
+        try { if (wheelRefresh) wheelRefresh(); } catch (e) { /* noop */ }
+    }
+
     function init() {
         try { buildMarquee(); } catch (e) { /* noop */ }
         try { brandChips(); } catch (e) { /* noop */ }
         try { buildWheel(); } catch (e) { /* noop */ }
         try { timelineDraw(); } catch (e) { /* noop */ }
+        document.addEventListener('languagechange', refreshTexts);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();

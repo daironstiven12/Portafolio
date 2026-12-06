@@ -7,7 +7,7 @@
    · Cierra con Esc (nativo del <dialog>), clic fuera y botón de cierre.
    · Devuelve el foco a la tarjeta que lo abrió.
    · Contenido: descripción, tecnologías y enlaces Demo / Código / Vista
-     previa. Los enlaces que falten en js/data.js simplemente no se pintan.
+     previa / Otra versión. Los enlaces que falten en js/data.js no se pintan.
    ========================================================================== */
 (function () {
     'use strict';
@@ -27,6 +27,7 @@
     var demo = document.getElementById('project-dialog-demo');
     var repo = document.getElementById('project-dialog-repo');
     var preview = document.getElementById('project-dialog-preview');
+    var preview2 = document.getElementById('project-dialog-preview2');
 
     var opener = null;
 
@@ -48,10 +49,16 @@
     /* Traduce una clave de js/i18n.js; si no existe, usa el valor de data.js. */
     function localized(key, fallback) {
         if (window.I18N && typeof window.I18N.t === 'function') {
-            var text = window.I18N.t(key);
-            if (text && text !== key) return text;
+            return window.I18N.t(key, val(fallback));
         }
         return val(fallback);
+    }
+
+    function techName(name) {
+        if (window.I18N && typeof window.I18N.tech === 'function') {
+            return window.I18N.tech(name);
+        }
+        return name;
     }
 
     /* Un enlace que no tenga dato en data.js no se pinta */
@@ -101,7 +108,7 @@
         desc.hidden = !has(projectDesc);
 
         /* --- Tecnologías --- */
-        var list = arr(p.technologies).filter(has);
+        var list = arr(p.technologies).filter(has).map(techName);
         tech.innerHTML = list.map(function (t) {
             return '<li class="chip">' + esc(t) + '</li>';
         }).join('');
@@ -122,6 +129,7 @@
         setLink(demo, p.demoUrl);
         setLink(repo, p.repoUrl);
         setLink(preview, p.previewUrl);
+        setLink(preview2, p.previewAltUrl);
 
         opener = control || card;
         dialog.showModal();

@@ -10,30 +10,65 @@
     var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
     var root = document.documentElement;
 
+    function t(key, fallback) {
+        if (window.I18N && typeof window.I18N.t === 'function') {
+            return window.I18N.t(key, fallback);
+        }
+        return fallback;
+    }
+
+    function getLang() {
+        if (window.I18N && typeof window.I18N.getLang === 'function') {
+            return window.I18N.getLang();
+        }
+        return document.documentElement.lang === 'en' ? 'en' : 'es';
+    }
+
     /* ------------------------ Rotador de titular ----------------------- */
     (function rotator() {
         var el = document.querySelector('[data-rotator]');
         if (!el) return;
-        var words = (el.getAttribute('data-words') || '').split('|').filter(Boolean);
-        if (words.length < 2 || reduceMQ.matches) return;
-        var i = 0;
-        setInterval(function () {
-            if (document.hidden) return;
-            el.classList.add('is-out');
-            setTimeout(function () {
-                i = (i + 1) % words.length;
-                el.textContent = words[i];
-                el.classList.remove('is-out');
-            }, 320);
-        }, 2600);
+
+        var index = 0;
+        var timer = null;
+        var words = [];
+
+        function readWords() {
+            var lang = getLang();
+            var raw = el.getAttribute('data-words-' + lang) || el.getAttribute('data-words') || '';
+            return raw.split('|').filter(Boolean);
+        }
+
+        function start() {
+            if (timer) clearInterval(timer);
+            words = readWords();
+            index = 0;
+            if (!words.length) return;
+            el.textContent = words[0];
+            el.classList.remove('is-out');
+            if (words.length < 2 || reduceMQ.matches) return;
+
+            timer = setInterval(function () {
+                if (document.hidden) return;
+                el.classList.add('is-out');
+                setTimeout(function () {
+                    index = (index + 1) % words.length;
+                    el.textContent = words[index];
+                    el.classList.remove('is-out');
+                }, 320);
+            }, 2600);
+        }
+
+        start();
+        document.addEventListener('languagechange', start);
     })();
 
     /* ---------------------------- Escena 3D ---------------------------- */
     var AREAS = [
-        { name: 'Web',    dark: 0x4f8cff, light: 0x1f5fe0 },
-        { name: 'IA',     dark: 0xb392ff, light: 0x7a3df0 },
-        { name: 'Datos',  dark: 0x3fe0a5, light: 0x0f9d6b },
-        { name: 'Redes',  dark: 0xffa94d, light: 0xd9660a }
+        { name: 'Web',   key: 'hero.legend.web',   dark: 0x4f8cff, light: 0x1f5fe0 },
+        { name: 'IA',    key: 'hero.legend.ai',    dark: 0xb392ff, light: 0x7a3df0 },
+        { name: 'Datos', key: 'hero.legend.data',  dark: 0x3fe0a5, light: 0x0f9d6b },
+        { name: 'Redes', key: 'hero.legend.net',   dark: 0xffa94d, light: 0xd9660a }
     ];
 
     function hasWebGL() {
@@ -52,14 +87,19 @@
     var legend = document.createElement('ul');
     legend.className = 'hero-legend';
     legend.setAttribute('aria-hidden', 'true');
+    var legendItems = [];
     AREAS.forEach(function (a, i) {
         var li = document.createElement('li');
-        li.textContent = a.name;
+        li.textContent = t(a.key, a.name);
         li.style.setProperty('--c-d', '#' + ('000000' + a.dark.toString(16)).slice(-6));
         li.style.setProperty('--c-l', '#' + ('000000' + a.light.toString(16)).slice(-6));
+        legendItems.push(li);
         legend.appendChild(li);
     });
     hero.appendChild(legend);
+    document.addEventListener('languagechange', function () {
+        legendItems.forEach(function (li, i) { li.textContent = t(AREAS[i].key, AREAS[i].name); });
+    });
 
     import('./vendor/three.module.min.js').then(function (THREE) {
         var small = window.innerWidth < 720;

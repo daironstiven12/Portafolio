@@ -36,8 +36,7 @@
 
     function t(key, fallback) {
         if (window.I18N && typeof window.I18N.t === 'function') {
-            var text = window.I18N.t(key);
-            if (text && text !== key) return text;
+            return window.I18N.t(key, fallback);
         }
         return fallback;
     }
