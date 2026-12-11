@@ -39,6 +39,39 @@
             return raw.split('|').filter(Boolean);
         }
 
+        /* Reserva el ancho de la frase más larga (en ambos idiomas) para que
+           el bloque no salte al rotar. El alto queda fijo con una sola línea
+           (white-space: nowrap) y min-height en CSS. */
+        function reserveWidth() {
+            var host = el.parentNode;
+            if (!host) return;
+
+            var probe = document.createElement('span');
+            probe.className = 'hero-rotator-probe';
+            probe.setAttribute('aria-hidden', 'true');
+            host.appendChild(probe);
+
+            var all = [];
+            ['es', 'en'].forEach(function (lang) {
+                var raw = el.getAttribute('data-words-' + lang);
+                if (raw) all = all.concat(raw.split('|').filter(Boolean));
+            });
+
+            var max = 0;
+            all.forEach(function (word) {
+                probe.textContent = word;
+                var w = probe.getBoundingClientRect().width;
+                if (w > max) max = w;
+            });
+
+            if (probe.parentNode) probe.parentNode.removeChild(probe);
+
+            var available = host.clientWidth;
+            if (!max || !available) return;
+            var width = Math.min(Math.ceil(max) + 2, available);
+            host.style.setProperty('--rotator-w', width + 'px');
+        }
+
         function start() {
             if (timer) clearInterval(timer);
             words = readWords();
@@ -46,6 +79,7 @@
             if (!words.length) return;
             el.textContent = words[0];
             el.classList.remove('is-out');
+            reserveWidth();
             if (words.length < 2 || reduceMQ.matches) return;
 
             timer = setInterval(function () {
@@ -61,6 +95,10 @@
 
         start();
         document.addEventListener('languagechange', start);
+        window.addEventListener('resize', reserveWidth);
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(reserveWidth);
+        }
     })();
 
     /* ---------------------------- Escena 3D ---------------------------- */

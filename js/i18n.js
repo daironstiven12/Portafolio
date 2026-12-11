@@ -348,8 +348,7 @@
 
         'hero.role': { es: 'Desarrollador de software · Estudiante de octavo semestre de Ingeniería en Telecomunicaciones e Informática', en: 'Software developer · Eighth-semester Telecommunications & Computer Engineering student' },
         'hero.summary': { es: 'Enfocado en el desarrollo web, la creación de aplicaciones y el diseño de soluciones digitales. Transformo ideas en soluciones funcionales combinando tecnología, lógica de programación, diseño y buenas prácticas.', en: 'Focused on web development, application creation and digital solution design. I turn ideas into functional solutions by combining technology, programming logic, design and good practices.' },
-        'hero.rotator.prefix': { es: 'Desarrollador de software ·', en: 'Software Developer ·' },
-        'hero.rotator.aria': { es: 'Desarrollador de software, desarrollo web, React, Angular y Vue.js, Python, SQL y bases de datos, redes, desarrollo asistido por IA', en: 'Software Developer, Web Developer, React, Angular and Vue.js, Python, SQL and databases, networking, AI-assisted development' },
+        'hero.rotator.aria': { es: 'Desarrollo web, React, Angular y Vue.js, Python y FastAPI, SQL y bases de datos, redes, desarrollo asistido por IA', en: 'Web development, React, Angular and Vue.js, Python and FastAPI, SQL and databases, networking, AI-assisted development' },
         'hero.stats.aria': { es: 'Estadísticas del portafolio', en: 'Portfolio statistics' },
         'hero.legend.web': { es: 'Web', en: 'Web' },
         'hero.legend.ai': { es: 'IA', en: 'AI' },

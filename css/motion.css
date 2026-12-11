@@ -550,11 +550,41 @@ html { scrollbar-color: var(--line-strong) transparent; }
 }
 .light-theme .hero-legend li::before { background: var(--c-l); box-shadow: 0 0 8px var(--c-l); }
 
-.hero-rotator { font: 500 clamp(.95rem, 1.5vw, 1.1rem) var(--font-mono); letter-spacing: .02em; color: var(--muted); margin: 14px 0 18px; }
-.hero-rotator strong { color: var(--primary); font-weight: 600; display: inline-block; transition: opacity .32s ease, transform .32s ease; }
+.hero-rotator {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    min-height: 1.5em;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    font: 500 clamp(.9rem, 1.5vw, 1.1rem) var(--font-mono);
+    letter-spacing: .02em;
+    color: var(--muted);
+    margin: 14px 0 18px;
+}
+.hero-rotator strong {
+    display: inline-block;
+    min-width: var(--rotator-w, 0px);
+    white-space: nowrap;
+    line-height: 1.25;
+    color: var(--primary);
+    font-weight: 600;
+    transition: opacity .32s ease, transform .32s ease;
+}
 .hero-rotator strong.is-out { opacity: 0; transform: translateY(8px); }
+.hero-rotator-probe {
+    position: absolute;
+    visibility: hidden;
+    white-space: nowrap;
+    font-weight: 600;
+    pointer-events: none;
+}
 .hero-rotator .caret { display: inline-block; width: 2px; height: 1em; margin-left: 4px; vertical-align: -2px; background: var(--primary); animation: caret 1s steps(2) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
+@media (max-width: 480px) {
+    .hero-rotator { font-size: .88rem; }
+}
 @media (prefers-reduced-motion: reduce) { .hero-rotator .caret { animation: none; } .hero-3d { transition: none; } }
 @media (max-width: 720px) { .hero-legend { display: none; } }
 @media print { .hero-3d, .hero-legend { display: none !important; } }

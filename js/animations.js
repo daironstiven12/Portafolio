@@ -82,6 +82,7 @@
     }
 
     function sectionReveals() {
+        revealGroup('#ia',            '#ia .ai-card',          0.1);
         revealGroup('#capacidades',   '#capacidades .area',    0.14);
         revealGroup('#trayectoria',   '#trayectoria .tl-item', 0.14);
         revealGroup('#certificados',  '#certificados .cert-card', 0.12);
