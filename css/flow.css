@@ -1,0 +1,38 @@
+/* flow.css — continuidad entre la portada y el hero: la portada se disuelve al hacer scroll
+   y el hero entra de forma progresiva. Se controla con las variables --cp (portada) y --hp (hero)
+   que escribe js/flow.js. Sin JS o con movimiento reducido todo queda visible y estático. */
+
+/* Borde inferior sólido: la portada termina en el color real de la sección siguiente.
+   Valores medidos del background computado de body/#inicio:
+   oscuro rgb(10, 10, 10) · claro rgb(230, 237, 251). */
+.cover { --cover-fade-to: rgb(10, 10, 10); }
+.light-theme .cover { --cover-fade-to: rgb(230, 237, 251); }
+.cover::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 160px;
+    z-index: -1;               /* sobre el fondo/rayos, bajo el contenido */
+    pointer-events: none;
+    background: linear-gradient(to bottom, transparent, var(--cover-fade-to));
+}
+
+.flow-on .cover-inner {
+    opacity: calc(1 - var(--cp, 0) * 1.15);
+    transform: translateY(calc(var(--cp, 0) * -48px)) scale(calc(1 - var(--cp, 0) * .05));
+    filter: blur(calc(var(--cp, 0) * 7px));
+    will-change: opacity, transform, filter;
+}
+.flow-on .cover-stats { opacity: calc(1 - var(--cp, 0) * 1.3); transform: translateY(calc(var(--cp, 0) * -24px)); }
+.flow-on .cover-bg, .flow-on .cover-rays { opacity: calc(var(--cv-ray-opacity, 1) * (1 - var(--cp, 0) * .8)); }
+.flow-on #inicio .hero-inner {
+    opacity: calc(.001 + var(--hp, 1) * .999);
+    transform: translateY(calc((1 - var(--hp, 1)) * 56px));
+    filter: blur(calc((1 - var(--hp, 1)) * 6px));
+    will-change: opacity, transform, filter;
+}
+@media (prefers-reduced-motion: reduce), print {
+    .flow-on .cover-inner, .flow-on .cover-stats, .flow-on .cover-bg, .flow-on .cover-rays, .flow-on #inicio .hero-inner { opacity: 1; transform: none; filter: none; }
+}
