@@ -13,7 +13,7 @@
      honesto antes que el contenido inventado.
 
     GUÍA RÁPIDA DE EDICIÓN
-    · Foto de perfil ......... profile.photo   (Perfil1.webp)
+    · Foto de perfil ......... profile.photo   (assets/img/Perfil2.webp)
     · Estadísticas del hero .. stats           (studyYears es opcional)
     · Enlaces sociales ....... links           (rellena url para mostrarlos)
     · Áreas ................. areas
@@ -29,7 +29,7 @@ window.SITE = {
     profile: {
         // Ruta relativa a la fotografía profesional. Vacío = sin fotografía.
         // Si se rellena, la ficha técnica del hero se sustituye por la imagen.
-        photo: 'Perfil2.webp',
+        photo: 'assets/img/Perfil2.webp',
         photoAlt: 'Dairon Orejuela trabajando en su portátil'
     },
 

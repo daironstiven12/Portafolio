@@ -74,7 +74,11 @@ function collectStatic(keys) {
     const html = read('index.html');
     const re = /data-i18n="([^"]+)"/g;
     let match;
-    while ((match = re.exec(html))) add(keys, match[1], 'index.html');
+    while ((match = re.exec(html))) {
+        // Un mismo atributo puede llevar varias claves separadas por «|»
+        // (se emparejan con data-i18n-attr en js/i18n.js).
+        match[1].split('|').forEach((key) => add(keys, key.trim(), 'index.html'));
+    }
 }
 
 function collectJsLiterals(keys) {

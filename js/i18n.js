@@ -22,10 +22,6 @@
 
         'hero.eyebrow': { es: 'Portafolio · Colombia', en: 'Portfolio · Colombia' },
         'hero.title': { es: 'Dairon Orejuela.', en: 'Dairon Orejuela.' },
-        'hero.role': { es: 'Estudiante de Ingeniería de Telecomunicaciones e Informática', en: 'Telecommunications & Computer Engineering Student' },
-        'hero.summary': { es: 'Orientado al desarrollo de software: aplicaciones web, interfaces y experiencias digitales. Construyo proyectos reales y documento lo que aprendo en el camino.', en: 'Focused on software development: web applications, interfaces and digital experiences. I build real projects and document what I learn along the way.' },
-        'hero.btn.projects': { es: 'Ver proyectos', en: 'View projects' },
-        'hero.btn.contact': { es: 'Contacto', en: 'Contact' },
         'hero.btn.cv': { es: 'Descargar CV', en: 'Download CV' },
 
         'hero.spec.card': { es: 'Ficha técnica', en: 'Technical card' },
@@ -36,6 +32,36 @@
         'hero.spec.status': { es: 'Estado', en: 'Status' },
         'hero.spec.status.value': { es: 'Estudiante · Desarrollador en formación', en: 'Student · Developer in training' },
         'hero.spec.cta': { es: 'Ver trayectoria', en: 'View journey' },
+
+        // Portada
+        'cover.aria': { es: 'Presentación', en: 'Introduction' },
+        'cover.title.line1': { es: 'Transformo ideas', en: 'I turn ideas' },
+        'cover.title.line2.pre': { es: 'en', en: 'into' },
+        'cover.title.accent': { es: 'soluciones', en: 'working' },
+        'cover.title.line2.post': { es: 'funcionales', en: 'solutions' },
+        'cover.badge': { es: 'Abierto a oportunidades', en: 'Open to opportunities' },
+        'cover.sub': { es: 'Desarrollador de software y estudiante de octavo semestre de Ingeniería en Telecomunicaciones e Informática. Web, bases de datos, redes e IA aplicada al desarrollo.', en: 'Software developer and eighth-semester student of Telecommunications & Computer Engineering. Web, databases, networking and AI applied to development.' },
+        'cover.cta.projects': { es: 'Ver proyectos', en: 'View projects' },
+        'cover.cta.contact': { es: 'Contacto', en: 'Contact' },
+        'cover.pill': { es: 'React · Angular · Vue · Python', en: 'React · Angular · Vue · Python' },
+        'cover.stat.projects': { es: 'Proyectos', en: 'Projects' },
+        'cover.stat.certificates': { es: 'Certificados', en: 'Certificates' },
+        'cover.stat.tools': { es: 'Herramientas y tecnologías', en: 'Tools & technologies' },
+        'cover.stat.areas': { es: 'Áreas de trabajo', en: 'Work areas' },
+
+        // En facetas (cristal)
+        'cristal.sr.title': { es: 'Mis áreas de trabajo, en facetas', en: 'My work areas, in facets' },
+        'cristal.eyebrow': { es: 'ÁREAS DE TRABAJO', en: 'WORK AREAS' },
+        'cristal.line1': { es: 'Mis áreas,', en: 'My areas,' },
+        'cristal.line2': { es: 'en', en: 'in' },
+        'cristal.accent': { es: 'facetas', en: 'facets' },
+        'cristal.sub1': { es: 'Web, bases de datos, redes e IA', en: 'Web, databases, networking & AI' },
+        'cristal.sub2': { es: 'aplicada al desarrollo.', en: 'applied to development.' },
+        'cristal.footL': { es: '© Dairon Orejuela', en: '© Dairon Orejuela' },
+        'cristal.footR': { es: 'Web · Datos · Redes · IA', en: 'Web · Data · Networks · AI' },
+        'cristal.open': { es: 'Ver mis áreas →', en: 'See my areas →' },
+        'cristal.back': { es: '← Volver', en: '← Back' },
+        'cristal.areas.title': { es: 'Mis áreas de trabajo, en términos simples.', en: 'My work areas, in plain terms.' },
 
         'section.perfil': { es: 'Perfil', en: 'Profile' },
         'section.perfil.title': { es: 'Quién está detrás del código', en: 'Who is behind the code' },
@@ -346,16 +372,15 @@
         'nav.close': { es: 'Cerrar menú', en: 'Close menu' },
         'theme.toggle': { es: 'Alternar tema claro u oscuro', en: 'Toggle light or dark theme' },
 
-        'hero.role': { es: 'Desarrollador de software · Estudiante de octavo semestre de Ingeniería en Telecomunicaciones e Informática', en: 'Software developer · Eighth-semester Telecommunications & Computer Engineering student' },
-        'hero.summary': { es: 'Enfocado en el desarrollo web, la creación de aplicaciones y el diseño de soluciones digitales. Transformo ideas en soluciones funcionales combinando tecnología, lógica de programación, diseño y buenas prácticas.', en: 'Focused on web development, application creation and digital solution design. I turn ideas into functional solutions by combining technology, programming logic, design and good practices.' },
         'hero.rotator.aria': { es: 'Desarrollo web, React, Angular y Vue.js, Python y FastAPI, SQL y bases de datos, redes, desarrollo asistido por IA', en: 'Web development, React, Angular and Vue.js, Python and FastAPI, SQL and databases, networking, AI-assisted development' },
-        'hero.stats.aria': { es: 'Estadísticas del portafolio', en: 'Portfolio statistics' },
         'hero.legend.web': { es: 'Web', en: 'Web' },
         'hero.legend.ai': { es: 'IA', en: 'AI' },
         'hero.legend.data': { es: 'Datos', en: 'Data' },
         'hero.legend.net': { es: 'Redes', en: 'Networks' },
         'hero.links.aria': { es: 'Perfiles y contacto', en: 'Profiles and contact' },
         'hero.media.aria': { es: 'Ficha de perfil', en: 'Profile card' },
+        // Etiquetas de js/hero-stats.js: el bloque .hero-stats ya no está en la
+        // página, pero el script sigue cargado (no-op) y las referencia.
         'stats.projects': { es: 'Proyectos publicados', en: 'Published projects' },
         'stats.certificates': { es: 'Certificados', en: 'Certificates' },
         'stats.studyYears': { es: 'Años de estudio', en: 'Years of study' },
@@ -639,11 +664,15 @@
             var original = originalOf(el);
 
             if (attr) {
-                attr.split(/\s+/).filter(Boolean).forEach(function (name) {
+                // Varias claves separadas por «|» se emparejan por orden con los
+                // atributos de data-i18n-attr; una sola clave se aplica a todos.
+                var keys = key.indexOf('|') !== -1 ? key.split('|') : null;
+                attr.split(/\s+/).filter(Boolean).forEach(function (name, i) {
+                    var itemKey = keys ? (keys[i] || keys[keys.length - 1]) : key;
                     if (!(name in original.attrs)) {
                         original.attrs[name] = el.getAttribute(name) || '';
                     }
-                    var value = t(key, original.attrs[name]);
+                    var value = t(itemKey, original.attrs[name]);
                     if (value !== '') el.setAttribute(name, value);
                 });
             } else {

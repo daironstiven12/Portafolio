@@ -51,9 +51,7 @@
 
         tl.fromTo(q('.hero-eyebrow'), { y: 20, opacity: 0 }, { y: 0, opacity: 1 })
           .fromTo(q('.hero-title'),   { y: 24, opacity: 0 }, { y: 0, opacity: 1 }, '-=0.28')
-          .fromTo(q('.hero-role'),    { y: 16, opacity: 0 }, { y: 0, opacity: 1 }, '-=0.22')
-          .fromTo(q('.hero-summary'), { y: 16, opacity: 0 }, { y: 0, opacity: 1 }, '-=0.18')
-          .fromTo(q('.hero-actions .btn'), { y: 16, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.1 }, '-=0.14')
+          .fromTo(q('.hero-actions .btn'), { y: 16, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.1 }, '-=0.22')
           .fromTo(q('.hero-links a'), { y: 14, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.09 }, '-=0.16')
           .fromTo(q('.hero-media'), { y: 20, opacity: 0 }, { y: 0, opacity: 1 }, '-=0.35');
     }

@@ -374,7 +374,7 @@ main > section + section {
     flex-shrink: 0;
 }
 
-/* Marca personal: monograma «D» reutilizado desde assets/favicon.svg
+/* Marca personal: monograma «D» reutilizado desde favicon.svg
    (baldosa + glifo + punto azul), integrado junto al nombre «Dairon». */
 .brand-mark {
     width: 30px;

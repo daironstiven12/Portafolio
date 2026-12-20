@@ -52,7 +52,7 @@
     <meta name="twitter:image:alt" content="Dairon Orejuela — Portafolio de desarrollo web y software">
 
     <!-- Iconos -->
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
     <!-- Tipografía (SRI no es viable aquí: Google Fonts devuelve CSS
          distinto según el navegador, así que el hash no sería estable) -->
@@ -71,6 +71,10 @@
     <link rel="stylesheet" href="css/effects.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/motion.css">
+    <link rel="stylesheet" href="css/cover.css">
+    <link rel="stylesheet" href="css/metal.css">
+    <link rel="stylesheet" href="css/glass.css">
+    <link rel="stylesheet" href="css/flow.css">
     <link rel="stylesheet" href="css/loader.css">
 
     <!-- Tema antes del primer pintado: evita el destello del tema equivocado.
@@ -215,6 +219,43 @@
 
     <main id="contenido">
 
+        <!-- ============================= PORTADA ============================= -->
+        <section class="cover" id="portada" data-grain
+                 data-i18n="cover.aria" data-i18n-attr="aria-label" aria-label="Presentación">
+            <canvas class="cover-bg" aria-hidden="true"></canvas>
+            <div class="cover-rays" aria-hidden="true"></div>
+
+            <div class="cover-inner">
+                <div class="cover-trust" data-cover-logos="react,angular,python">
+                    <span class="ct-pill" data-i18n="cover.pill">React · Angular · Vue · Python</span>
+                </div>
+
+                <span class="badge-spark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6C12.55 2.6 12.88 3.15 13.08 4.7c.62 4.7 1.52 5.6 6.22 6.22 1.55.2 2.1.53 2.1 1.08s-.55.88-2.1 1.08c-4.7.62-5.6 1.52-6.22 6.22-.2 1.55-.53 2.1-1.08 2.1s-.88-.55-1.08-2.1c-.62-4.7-1.52-5.6-6.22-6.22C3.15 12.88 2.6 12.55 2.6 12s.55-.88 2.1-1.08c4.7-.62 5.6-1.52 6.22-6.22C11.12 3.15 11.45 2.6 12 2.6Z"/></svg><span data-i18n="cover.badge">Abierto a oportunidades</span></span>
+
+                <h2 class="cover-title">
+                    <span data-i18n="cover.title.line1">Transformo ideas</span>
+                    <span><span data-i18n="cover.title.line2.pre">en</span> <em class="accent-serif" data-i18n="cover.title.accent">soluciones</em> <span data-i18n="cover.title.line2.post">funcionales</span></span>
+                </h2>
+
+                <p class="cover-sub" data-i18n="cover.sub">
+                    Desarrollador de software y estudiante de octavo semestre de Ingeniería en
+                    Telecomunicaciones e Informática. Web, bases de datos, redes e IA aplicada al desarrollo.
+                </p>
+
+                <div class="cover-actions">
+                    <a class="btn-metal cover-cta" href="#proyectos" data-i18n="cover.cta.projects">Ver proyectos</a>
+                    <a class="btn-frost cover-link" href="#contacto" data-i18n="cover.cta.contact">Contacto</a>
+                </div>
+            </div>
+
+            <ul class="cover-stats">
+                <li><span class="cs-ico" aria-hidden="true">&lt;/&gt;</span><strong data-cover-count="projects">0</strong><span class="cs-label" data-i18n="cover.stat.projects">Proyectos</span></li>
+                <li><span class="cs-ico" aria-hidden="true">+</span><strong data-cover-count="certificates">0</strong><span class="cs-label" data-i18n="cover.stat.certificates">Certificados</span></li>
+                <li><span class="cs-ico" aria-hidden="true">*</span><strong data-cover-count="tools">0</strong><span class="cs-label" data-i18n="cover.stat.tools">Herramientas y tecnologías</span></li>
+                <li><span class="cs-ico" aria-hidden="true">#</span><strong data-cover-count="areas">0</strong><span class="cs-label" data-i18n="cover.stat.areas">Áreas de trabajo</span></li>
+            </ul>
+        </section>
+
         <!-- ============================== HERO ============================== -->
         <section class="hero" id="inicio">
             <div class="container hero-inner">
@@ -227,29 +268,13 @@
 
                     <h1 class="hero-title" data-reveal>Dairon Orejuela<span class="hero-dot">.</span></h1>
 
-                    <p class="hero-role" data-reveal data-i18n="hero.role">Desarrollador de software · Estudiante de octavo semestre de Ingeniería en Telecomunicaciones e Informática</p>
-
                     <p class="hero-rotator" data-i18n="hero.rotator.aria" data-i18n-attr="aria-label" aria-label="Desarrollo web, React, Angular y Vue.js, Python y FastAPI, SQL y bases de datos, redes, desarrollo asistido por IA"><strong data-rotator data-words="Desarrollo web|React, Angular &amp; Vue.js|Python &amp; FastAPI|SQL y bases de datos|Redes|Desarrollo asistido por IA" data-words-es="Desarrollo web|React, Angular y Vue.js|Python y FastAPI|SQL y bases de datos|Redes|Desarrollo asistido por IA" data-words-en="Web development|React, Angular &amp; Vue.js|Python &amp; FastAPI|SQL &amp; databases|Networking|AI-assisted development" aria-hidden="true">Desarrollo web</strong><span class="caret" aria-hidden="true"></span></p>
 
-                    <p class="hero-summary" data-reveal data-i18n="hero.summary">
-                        Enfocado en el desarrollo web, la creación de aplicaciones y el diseño de
-                        soluciones digitales. Transformo ideas en soluciones funcionales combinando
-                        tecnología, lógica de programación, diseño y buenas prácticas.
-                    </p>
-
                     <div class="hero-actions">
-                        <a class="btn btn-primary" href="#proyectos" data-reveal>
-                            <span data-i18n="hero.btn.projects">Ver proyectos</span> <i class="ri-arrow-right-line" aria-hidden="true"></i>
-                        </a>
-                        <a class="btn btn-ghost" href="#contacto" data-i18n="hero.btn.contact" data-reveal>Contacto</a>
-                        <a class="btn btn-quiet" href="assets/cv-nlp6qzdx.pdf" download="CV-Dairon-Orejuela.pdf" data-reveal>
+                        <a class="btn btn-primary" href="assets/cv-nlp6qzdx.pdf" download="CV-Dairon-Orejuela.pdf" data-reveal>
                             <i class="ri-download-2-line" aria-hidden="true"></i> <span data-i18n="hero.btn.cv">Descargar CV</span>
                         </a>
                     </div>
-
-                    <ul class="hero-stats" data-render="stats"
-                        data-i18n="hero.stats.aria" data-i18n-attr="aria-label"
-                        aria-label="Estadísticas del portafolio"></ul>
 
                     <div class="hero-links" data-render="links" data-variant="hero"
                          data-i18n="hero.links.aria" data-i18n-attr="aria-label"
@@ -425,6 +450,31 @@
                 </header>
 
                 <div class="area-grid" data-render="areas"></div>
+            </div>
+        </section>
+
+        <!-- ======================= EN FACETAS (CRISTAL) ====================== -->
+        <section class="section glass" id="cristal" data-section data-grain
+                 data-i18n="cristal.eyebrow|cristal.line1|cristal.line2|cristal.accent|cristal.sub1|cristal.sub2|cristal.footL|cristal.footR"
+                 data-i18n-attr="data-eyebrow data-line1 data-line2 data-accent data-sub1 data-sub2 data-foot-l data-foot-r"
+                 data-eyebrow="ÁREAS DE TRABAJO" data-line1="Mis áreas," data-line2="en" data-accent="facetas"
+                 data-sub1="Web, bases de datos, redes e IA" data-sub2="aplicada al desarrollo."
+                 data-foot-l="© Dairon Orejuela" data-foot-r="Web · Datos · Redes · IA">
+            <div class="container">
+                <h2 class="glass-sr" data-i18n="cristal.sr.title">Mis áreas de trabajo, en facetas</h2>
+
+                <div class="glass-stage">
+                    <canvas class="glass-canvas" aria-hidden="true"></canvas>
+                    <div class="glass-areas" id="glass-areas">
+                        <h3 data-i18n="cristal.areas.title">Mis áreas de trabajo, en términos simples.</h3>
+                        <ul class="glass-areas-list"></ul>
+                    </div>
+                </div>
+
+                <div class="glass-actions">
+                    <button class="btn-metal" type="button" data-glass-open aria-controls="glass-areas" aria-expanded="false" data-i18n="cristal.open">Ver mis áreas →</button>
+                    <button class="btn-frost" type="button" data-glass-back hidden data-i18n="cristal.back">← Volver</button>
+                </div>
             </div>
         </section>
 
@@ -741,5 +791,9 @@
     <script src="js/cursor.js"></script>
     <script src="js/tech-motion.js"></script>
     <script src="js/hero-3d.js"></script>
+    <script src="js/cover.js"></script>
+    <script src="js/metal.js"></script>
+    <script src="js/glass.js"></script>
+    <script src="js/flow.js"></script>
 </body>
 </html>
