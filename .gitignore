@@ -71,3 +71,10 @@ desktop.ini
 *.rej
 ~$*
 *.part
+
+# --- Entregas y material de trabajo (no se publica) ------------------
+entrega-*/
+*.zip
+*-snippet.html
+PROMPT-OPENCODE*.md
+internal/
